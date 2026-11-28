@@ -4,7 +4,6 @@ import { Pencil } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-
 import {
   type RolePublic,
   RolesService,
@@ -42,15 +41,16 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import useCustomToast from "@/hooks/useCustomToast"
+import { t } from "@/i18n/locale"
 import { handleError } from "@/utils"
 
 const formSchema = z
   .object({
-    email: z.email({ message: "Invalid email address" }),
+    email: z.email({ message: t("Invalid email address") }),
     full_name: z.string().optional(),
     password: z
       .string()
-      .min(8, { message: "Password must be at least 8 characters" })
+      .min(8, { message: t("Password must be at least 8 characters") })
       .optional()
       .or(z.literal("")),
     confirm_password: z.string().optional(),
@@ -58,7 +58,7 @@ const formSchema = z
     is_active: z.boolean().optional(),
   })
   .refine((data) => !data.password || data.password === data.confirm_password, {
-    message: "The passwords don't match",
+    message: t("The passwords don't match"),
     path: ["confirm_password"],
   })
 
@@ -124,7 +124,7 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
         body: data,
       }),
     onSuccess: () => {
-      showSuccessToast("User updated successfully")
+      showSuccessToast(t("User updated successfully"))
       setIsOpen(false)
       onSuccess()
     },
@@ -153,7 +153,7 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
       )
 
       if (!role) {
-        showErrorToast("Unable to find the selected account role")
+        showErrorToast(t("Unable to find the selected account role"))
         return
       }
 
@@ -178,15 +178,15 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
         onClick={() => setIsOpen(true)}
       >
         <Pencil />
-        Edit User
+        {t("Edit User")}{" "}
       </DropdownMenuItem>
       <DialogContent className="sm:max-w-md">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <DialogHeader>
-              <DialogTitle>Edit User</DialogTitle>
+              <DialogTitle>{t("Edit User")}</DialogTitle>
               <DialogDescription>
-                Update the user details below.
+                {t("Update the user details below.")}{" "}
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
@@ -216,9 +216,13 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                 name="full_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>{t("Full Name")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Full name" type="text" {...field} />
+                      <Input
+                        placeholder={t("Full name")}
+                        type="text"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -230,10 +234,10 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Set Password</FormLabel>
+                    <FormLabel>{t("Set Password")}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Password"
+                        placeholder={t("Password")}
                         type="password"
                         {...field}
                       />
@@ -248,10 +252,10 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                 name="confirm_password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Confirm Password</FormLabel>
+                    <FormLabel>{t("Confirm Password")}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Password"
+                        placeholder={t("Password")}
                         type="password"
                         {...field}
                       />
@@ -266,7 +270,7 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                 name="account_type"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Account Type</FormLabel>
+                    <FormLabel>{t("Account Type")}</FormLabel>
                     <Select
                       value={field.value}
                       onValueChange={field.onChange}
@@ -274,14 +278,16 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select account type" />
+                          <SelectValue placeholder={t("Select account type")} />
                         </SelectTrigger>
                       </FormControl>
 
                       <SelectContent>
-                        <SelectItem value="visitor">Visitor</SelectItem>
-                        <SelectItem value="admin">Admin</SelectItem>
-                        <SelectItem value="superuser">Superuser</SelectItem>
+                        <SelectItem value="visitor">{t("Visitor")}</SelectItem>
+                        <SelectItem value="admin">{t("Admin")}</SelectItem>
+                        <SelectItem value="superuser">
+                          {t("Superuser")}
+                        </SelectItem>
                       </SelectContent>
                     </Select>
 
@@ -289,13 +295,15 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
 
                     {rolesQuery.isLoading && (
                       <p className="text-xs text-muted-foreground">
-                        Loading account roles...
+                        {t("Loading account roles...")}{" "}
                       </p>
                     )}
 
                     {rolesQuery.isError && (
                       <p className="text-xs text-destructive">
-                        Unable to load account roles. Please try again.
+                        {t(
+                          "Unable to load account roles. Please try again.",
+                        )}{" "}
                       </p>
                     )}
                   </FormItem>
@@ -313,7 +321,9 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                         onCheckedChange={field.onChange}
                       />
                     </FormControl>
-                    <FormLabel className="font-normal">Is active?</FormLabel>
+                    <FormLabel className="font-normal">
+                      {t("Is active?")}
+                    </FormLabel>
                   </FormItem>
                 )}
               />
@@ -322,7 +332,7 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
             <DialogFooter>
               <DialogClose asChild>
                 <Button variant="outline" disabled={mutation.isPending}>
-                  Cancel
+                  {t("Cancel")}{" "}
                 </Button>
               </DialogClose>
               <LoadingButton
@@ -330,7 +340,7 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                 loading={mutation.isPending}
                 disabled={!form.formState.isDirty}
               >
-                Save
+                {t("Save")}{" "}
               </LoadingButton>
             </DialogFooter>
           </form>

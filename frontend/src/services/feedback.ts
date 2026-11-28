@@ -6,12 +6,13 @@ import {
   FeedbacksService,
   type feedbacksReadFeedbacksData,
 } from "@/client"
+import { t } from "@/i18n/locale"
 import { toApiError, unwrapApi } from "./api-errors"
 
 export class FeedbackConflictError extends Error {
   constructor() {
     super(
-      "Feedback changed. Review the latest content before moderating again.",
+      t("Feedback changed. Review the latest content before moderating again."),
     )
   }
 }
@@ -35,7 +36,7 @@ export const feedbackService = {
       FeedbacksService.readFeedbacks({
         query: filters,
       }),
-      "Feedback",
+      t("Feedback"),
     )
   },
 
@@ -54,7 +55,7 @@ export const feedbackService = {
       if (isAxiosError(error) && error.response?.status === 409) {
         throw new FeedbackConflictError()
       }
-      throw toApiError(error, "Feedback")
+      throw toApiError(error, t("Feedback"))
     }
   },
 }

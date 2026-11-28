@@ -4,7 +4,6 @@ import { Plus } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-
 import {
   type RolePublic,
   RolesService,
@@ -41,24 +40,25 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import useCustomToast from "@/hooks/useCustomToast"
+import { t } from "@/i18n/locale"
 import { handleError } from "@/utils"
 
 const formSchema = z
   .object({
-    email: z.email({ message: "Invalid email address" }),
+    email: z.email({ message: t("Invalid email address") }),
     full_name: z.string().optional(),
     password: z
       .string()
-      .min(1, { message: "Password is required" })
-      .min(8, { message: "Password must be at least 8 characters" }),
+      .min(1, { message: t("Password is required") })
+      .min(8, { message: t("Password must be at least 8 characters") }),
     confirm_password: z
       .string()
-      .min(1, { message: "Please confirm your password" }),
+      .min(1, { message: t("Please confirm your password") }),
     account_type: z.enum(["visitor", "admin", "superuser"]),
     is_active: z.boolean(),
   })
   .refine((data) => data.password === data.confirm_password, {
-    message: "The passwords don't match",
+    message: t("The passwords don't match"),
     path: ["confirm_password"],
   })
 
@@ -90,7 +90,7 @@ const AddUser = () => {
   const mutation = useMutation({
     mutationFn: (data: UserCreate) => UsersService.createUser({ body: data }),
     onSuccess: () => {
-      showSuccessToast("User created successfully")
+      showSuccessToast(t("User created successfully"))
       form.reset()
       setIsOpen(false)
     },
@@ -108,7 +108,7 @@ const AddUser = () => {
     )
 
     if (!role) {
-      showErrorToast("Unable to find the selected account role")
+      showErrorToast(t("Unable to find the selected account role"))
       return
     }
 
@@ -129,14 +129,14 @@ const AddUser = () => {
       <DialogTrigger asChild>
         <Button className="h-9">
           <Plus className="mr-2" />
-          Add User
+          {t("Add User")}{" "}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add User</DialogTitle>
+          <DialogTitle>{t("Add User")}</DialogTitle>
           <DialogDescription>
-            Fill in the form below to add a new user to the system.
+            {t("Fill in the form below to add a new user to the system.")}{" "}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -168,9 +168,13 @@ const AddUser = () => {
                 name="full_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>{t("Full Name")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Full name" type="text" {...field} />
+                      <Input
+                        placeholder={t("Full name")}
+                        type="text"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -183,11 +187,12 @@ const AddUser = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Set Password <span className="text-destructive">*</span>
+                      {t("Set Password")}{" "}
+                      <span className="text-destructive">*</span>
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Password"
+                        placeholder={t("Password")}
                         type="password"
                         {...field}
                         required
@@ -204,12 +209,12 @@ const AddUser = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Confirm Password{" "}
+                      {t("Confirm Password")}{" "}
                       <span className="text-destructive">*</span>
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Password"
+                        placeholder={t("Password")}
                         type="password"
                         {...field}
                         required
@@ -225,7 +230,7 @@ const AddUser = () => {
                 name="account_type"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Account Type</FormLabel>
+                    <FormLabel>{t("Account Type")}</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       value={field.value}
@@ -233,24 +238,28 @@ const AddUser = () => {
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select account type" />
+                          <SelectValue placeholder={t("Select account type")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="visitor">Visitor</SelectItem>
-                        <SelectItem value="admin">Admin</SelectItem>
-                        <SelectItem value="superuser">Superuser</SelectItem>
+                        <SelectItem value="visitor">{t("Visitor")}</SelectItem>
+                        <SelectItem value="admin">{t("Admin")}</SelectItem>
+                        <SelectItem value="superuser">
+                          {t("Superuser")}
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
                     {rolesQuery.isLoading && (
                       <p className="text-xs text-muted-foreground">
-                        Loading account roles...
+                        {t("Loading account roles...")}{" "}
                       </p>
                     )}
                     {rolesQuery.isError && (
                       <p className="text-xs text-destructive">
-                        Unable to load account roles. Please try again.
+                        {t(
+                          "Unable to load account roles. Please try again.",
+                        )}{" "}
                       </p>
                     )}
                   </FormItem>
@@ -268,7 +277,9 @@ const AddUser = () => {
                         onCheckedChange={field.onChange}
                       />
                     </FormControl>
-                    <FormLabel className="font-normal">Is active?</FormLabel>
+                    <FormLabel className="font-normal">
+                      {t("Is active?")}
+                    </FormLabel>
                   </FormItem>
                 )}
               />
@@ -277,7 +288,7 @@ const AddUser = () => {
             <DialogFooter>
               <DialogClose asChild>
                 <Button variant="outline" disabled={mutation.isPending}>
-                  Cancel
+                  {t("Cancel")}{" "}
                 </Button>
               </DialogClose>
               <LoadingButton
@@ -285,7 +296,7 @@ const AddUser = () => {
                 loading={mutation.isPending}
                 disabled={!rolesQuery.isSuccess || rolesQuery.isError}
               >
-                Save
+                {t("Save")}{" "}
               </LoadingButton>
             </DialogFooter>
           </form>

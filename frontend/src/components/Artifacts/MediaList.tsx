@@ -6,11 +6,11 @@ import {
   Trash2,
   Video,
 } from "lucide-react"
-
 import type { LanguagePublic, MediaPublic } from "@/client"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
+import { t } from "@/i18n/locale"
 
 type MediaListProps = {
   media: MediaPublic[]
@@ -27,19 +27,19 @@ function getMediaType(type?: string) {
   switch (type) {
     case "video":
       return {
-        label: "Video",
+        label: t("Video"),
         icon: Video,
         variant: "default" as const,
       }
     case "audio":
       return {
-        label: "Audio",
+        label: t("Audio"),
         icon: Music2,
         variant: "secondary" as const,
       }
     default:
       return {
-        label: "Image",
+        label: t("Image"),
         icon: FileImage,
         variant: "outline" as const,
       }
@@ -57,11 +57,11 @@ export function MediaList({
   onDelete,
 }: MediaListProps) {
   function getLanguageName(languageId?: string | null) {
-    if (!languageId) return "Shared"
+    if (!languageId) return t("Shared")
 
     return (
       languages.find((language) => language.id === languageId)?.name ??
-      "Unknown language"
+      t("Unknown language")
     )
   }
 
@@ -82,7 +82,7 @@ export function MediaList({
         className="rounded-lg border border-destructive/30 bg-destructive/5 p-4"
       >
         <p className="text-sm font-medium text-destructive">
-          Could not load media
+          {t("Could not load media")}{" "}
         </p>
         <p className="mt-1 text-sm text-muted-foreground">{error}</p>
 
@@ -93,7 +93,7 @@ export function MediaList({
             size="sm"
             onClick={onRetry}
           >
-            Try again
+            {t("Try again")}{" "}
           </Button>
         )}
       </div>
@@ -105,10 +105,10 @@ export function MediaList({
       <div className="rounded-lg border border-dashed p-8 text-center">
         <FileImage className="mx-auto size-9 text-muted-foreground" />
 
-        <p className="mt-3 font-medium">No media yet</p>
+        <p className="mt-3 font-medium">{t("No media yet")}</p>
 
         <p className="mt-1 text-sm text-muted-foreground">
-          Add an image, video, or audio URL for this artifact.
+          {t("Add an image, video, or audio URL for this artifact.")}{" "}
         </p>
       </div>
     )
@@ -138,12 +138,12 @@ export function MediaList({
                 </Badge>
 
                 <span className="text-xs text-muted-foreground">
-                  Order: {item.sort_order ?? 0}
+                  {t("Order:")} {item.sort_order ?? 0}
                 </span>
               </div>
 
               <p className="truncate text-sm font-medium">
-                {item.caption || "Untitled media"}
+                {item.caption || t("Untitled media")}
               </p>
 
               <a
@@ -163,7 +163,7 @@ export function MediaList({
                 type="button"
                 size="icon"
                 variant="ghost"
-                aria-label="Edit media"
+                aria-label={t("Edit media")}
                 onClick={() => onEdit(item)}
               >
                 <Pencil />
@@ -173,7 +173,7 @@ export function MediaList({
                 type="button"
                 size="icon"
                 variant="ghost"
-                aria-label="Delete media"
+                aria-label={t("Delete media")}
                 disabled={deletingMediaId === item.id}
                 onClick={() => onDelete(item)}
               >

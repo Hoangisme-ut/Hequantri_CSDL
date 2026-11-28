@@ -5,6 +5,7 @@ import {
   BeaconsService,
   type BeaconUpdate,
 } from "@/client"
+import { t } from "@/i18n/locale"
 
 import { unwrapApi } from "./api-errors"
 
@@ -29,7 +30,10 @@ export const beaconKeys = {
 
 export const beaconsService = {
   async list(filters: BeaconFilters = {}): Promise<BeaconsPublic> {
-    return unwrapApi(BeaconsService.readBeacons({ query: filters }), "Beacon")
+    return unwrapApi(
+      BeaconsService.readBeacons({ query: filters }),
+      t("Beacon"),
+    )
   },
 
   async get(beaconId: string): Promise<BeaconPublic> {
@@ -37,12 +41,12 @@ export const beaconsService = {
       BeaconsService.readBeacon({
         path: { beacon_id: beaconId },
       }),
-      "Beacon",
+      t("Beacon"),
     )
   },
 
   async create(input: BeaconCreate): Promise<BeaconPublic> {
-    return unwrapApi(BeaconsService.createBeacon({ body: input }), "Beacon")
+    return unwrapApi(BeaconsService.createBeacon({ body: input }), t("Beacon"))
   },
 
   async update(beaconId: string, input: BeaconUpdate): Promise<BeaconPublic> {
@@ -51,7 +55,7 @@ export const beaconsService = {
         path: { beacon_id: beaconId },
         body: input,
       }),
-      "Beacon",
+      t("Beacon"),
     )
   },
 
@@ -60,7 +64,7 @@ export const beaconsService = {
       BeaconsService.deleteBeacon({
         path: { beacon_id: beaconId },
       }),
-      "Beacon",
+      t("Beacon"),
     )
   },
 }

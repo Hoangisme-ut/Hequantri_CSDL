@@ -1,8 +1,6 @@
 import { Pencil, Radio, Trash2 } from "lucide-react"
-
 import type { BeaconPublic } from "@/client"
 import { EmptyState } from "@/components/Common/AdminPrimitives"
-
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -13,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { formatLocale, t } from "@/i18n/locale"
 import type { Site } from "@/services/sites"
 
 interface BeaconListProps {
@@ -26,17 +25,17 @@ interface BeaconListProps {
 }
 
 function formatLastSeen(value?: string | null) {
-  if (!value) return "Never"
+  if (!value) return t("Never")
 
   const date = new Date(value)
 
   if (Number.isNaN(date.getTime())) return value
 
-  return date.toLocaleString()
+  return date.toLocaleString(formatLocale)
 }
 
 function formatBattery(value?: number | null) {
-  if (value == null) return "Unknown"
+  if (value == null) return t("Unknown")
   return `${value}%`
 }
 
@@ -54,7 +53,7 @@ export function BeaconList({
   if (isLoading) {
     return (
       <div className="p-8 text-center text-sm text-muted-foreground">
-        Loading beacons...
+        {t("Loading beacons...")}{" "}
       </div>
     )
   }
@@ -62,8 +61,8 @@ export function BeaconList({
   if (beacons.length === 0) {
     return (
       <EmptyState
-        title="No beacons found"
-        description="Add a beacon or adjust your search and filters."
+        title={t("No beacons found")}
+        description={t("Add a beacon or adjust your search and filters.")}
         icon={Radio}
       />
     )
@@ -74,14 +73,14 @@ export function BeaconList({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Proximity UUID</TableHead>
+            <TableHead>{t("Proximity UUID")}</TableHead>
             <TableHead>Major / Minor</TableHead>
-            <TableHead>Site</TableHead>
-            <TableHead>Artifact</TableHead>
-            <TableHead>Battery</TableHead>
-            <TableHead>Last seen</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead>{t("Site")}</TableHead>
+            <TableHead>{t("Artifact")}</TableHead>
+            <TableHead>{t("Battery")}</TableHead>
+            <TableHead>{t("Last seen")}</TableHead>
+            <TableHead>{t("Status")}</TableHead>
+            <TableHead className="text-right">{t("Actions")}</TableHead>
           </TableRow>
         </TableHeader>
 
@@ -105,7 +104,9 @@ export function BeaconList({
 
                 <TableCell>
                   {siteNames.get(beacon.site_id) ?? (
-                    <span className="text-muted-foreground">Unknown site</span>
+                    <span className="text-muted-foreground">
+                      {t("Unknown site")}
+                    </span>
                   )}
                 </TableCell>
 
@@ -113,11 +114,13 @@ export function BeaconList({
                   {beacon.artifact_id ? (
                     (artifactLabels[beacon.artifact_id] ?? (
                       <span className="text-muted-foreground">
-                        Artifact {beacon.artifact_id}
+                        {t("Artifact")} {beacon.artifact_id}
                       </span>
                     ))
                   ) : (
-                    <span className="text-muted-foreground">Unassigned</span>
+                    <span className="text-muted-foreground">
+                      {t("Unassigned")}
+                    </span>
                   )}
                 </TableCell>
 
@@ -129,7 +132,7 @@ export function BeaconList({
 
                 <TableCell>
                   <Badge variant={isActive ? "default" : "secondary"}>
-                    {isActive ? "Active" : "Inactive"}
+                    {isActive ? t("Active") : t("Inactive")}
                   </Badge>
                 </TableCell>
 
@@ -139,8 +142,8 @@ export function BeaconList({
                       type="button"
                       variant="ghost"
                       size="icon"
-                      aria-label="Edit beacon"
-                      title="Edit beacon"
+                      aria-label={t("Edit beacon")}
+                      title={t("Edit beacon")}
                       onClick={() => onEdit(beacon)}
                     >
                       <Pencil className="size-4" />
@@ -151,8 +154,8 @@ export function BeaconList({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        aria-label="Deactivate beacon"
-                        title="Deactivate beacon"
+                        aria-label={t("Deactivate beacon")}
+                        title={t("Deactivate beacon")}
                         disabled={isDeactivating}
                         onClick={() => onDeactivate(beacon)}
                       >

@@ -1,11 +1,12 @@
 import { useQueryClient } from "@tanstack/react-query"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { ShieldX } from "lucide-react"
+import { t } from "@/i18n/locale"
 
 export const Route = createFileRoute("/forbidden")({
   component: Forbidden,
   head: () => ({
-    meta: [{ title: "Access Denied - Smart Heritage" }],
+    meta: [{ title: t("Access Denied - Smart Heritage") }],
   }),
 })
 
@@ -34,11 +35,12 @@ function Forbidden() {
 
         <h1 className="text-5xl font-bold">403</h1>
 
-        <h2 className="text-xl font-semibold">Access Denied</h2>
+        <h2 className="text-xl font-semibold">{t("Access Denied")}</h2>
 
         <p className="text-sm text-muted-foreground">
-          You do not have permission to access the Smart Heritage Administration
-          Console.
+          {t(
+            "You do not have permission to access the Smart Heritage Administration Console.",
+          )}{" "}
         </p>
 
         <button
@@ -46,7 +48,7 @@ function Forbidden() {
           onClick={handleBackToSignIn}
           className="rounded-md bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
         >
-          Back to Sign In
+          {t("Back to Sign In")}{" "}
         </button>
       </div>
     </main>

@@ -1,3 +1,5 @@
+import { t } from "@/i18n/locale"
+
 interface AuthLayoutProps {
   children: React.ReactNode
 }
@@ -6,7 +8,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
   return (
     <div className="min-h-svh bg-background text-foreground lg:grid lg:grid-cols-[43%_57%]">
       <aside
-        aria-label="Smart Heritage introduction"
+        aria-label={t("Smart Heritage introduction")}
         className="relative hidden min-h-svh overflow-hidden bg-[#132c47] bg-left bg-no-repeat lg:block"
         style={{
           backgroundImage:
@@ -19,7 +21,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           {children}
         </div>
         <p className="mt-6 max-w-[460px] text-center text-xs leading-5 text-muted-foreground">
-          Restricted to authorised Smart Heritage administrators.
+          {t("Restricted to authorised Smart Heritage administrators.")}{" "}
         </p>
       </main>
     </div>

@@ -1,5 +1,6 @@
 import { AxiosError } from "axios"
 import { type SitePublic, SitesService } from "@/client"
+import { t } from "@/i18n/locale"
 import type { Site, SiteInput, SiteListFilters, SiteService } from "./sites"
 
 function normalizeSite(site: SitePublic): Site {
@@ -18,7 +19,7 @@ function normalizeSite(site: SitePublic): Site {
 
 function toSiteError(error: unknown): Error {
   if (!(error instanceof AxiosError)) {
-    return error instanceof Error ? error : new Error("Site request failed.")
+    return error instanceof Error ? error : new Error(t("Site request failed."))
   }
 
   const detail = error.response?.data?.detail as
@@ -36,23 +37,30 @@ function toSiteError(error: unknown): Error {
     : detail
 
   if (error.response?.status === 404) {
-    return new Error(`Site was not found. ${message ?? ""}`.trim())
+    return new Error(t("Site was not found. {0}", message ?? "").trim())
   }
   if (error.response?.status === 401) {
     localStorage.removeItem("access_token")
     window.location.assign("/login")
-    return new Error("Your session has expired. Please sign in again.")
+    return new Error(t("Your session has expired. Please sign in again."))
   }
   if (error.response?.status === 403) {
-    return new Error("You do not have permission to manage sites.")
+    return new Error(t("You do not have permission to manage sites."))
   }
   if (error.response?.status) {
     return new Error(
-      `Site API request failed (${error.response.status}): ${message ?? error.message}`,
+      t(
+        "Site API request failed ({0}): {1}",
+        error.response.status,
+        message ?? error.message,
+      ),
     )
   }
   return new Error(
-    `Cannot reach the Site API. Check that the backend is running. ${error.message}`,
+    t(
+      "Cannot reach the Site API. Check that the backend is running. {0}",
+      error.message,
+    ),
   )
 }
 

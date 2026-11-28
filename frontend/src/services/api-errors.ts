@@ -1,4 +1,5 @@
 import { AxiosError } from "axios"
+import { t } from "@/i18n/locale"
 
 type ApiDetail =
   | string
@@ -9,7 +10,7 @@ export function toApiError(error: unknown, resource: string): Error {
   if (!(error instanceof AxiosError)) {
     return error instanceof Error
       ? error
-      : new Error(`${resource} request failed.`)
+      : new Error(t("{0} request failed.", resource))
   }
 
   const status = error.response?.status
@@ -28,33 +29,48 @@ export function toApiError(error: unknown, resource: string): Error {
   if (status === 401) {
     localStorage.removeItem("access_token")
     window.location.assign("/login")
-    return new Error("Your session has expired. Please sign in again.")
+    return new Error(t("Your session has expired. Please sign in again."))
   }
   if (status === 403) {
     return new Error(
-      `You do not have permission to manage ${resource.toLowerCase()}.`,
+      t("You do not have permission to manage {0}.", resource.toLowerCase()),
     )
   }
   if (status === 404) {
     return new Error(
-      `${resource} or a related record was not found. ${message ?? ""}`.trim(),
+      t(
+        "{0} or a related record was not found. {1}",
+        resource,
+        message ?? "",
+      ).trim(),
     )
   }
   if (status === 409) {
-    return new Error(message || `${resource} conflicts with existing data.`)
+    return new Error(
+      message || t("{0} conflicts with existing data.", resource),
+    )
   }
   if (status === 422) {
     return new Error(
-      message || `Some ${resource.toLowerCase()} fields are invalid.`,
+      message || t("Some {0} fields are invalid.", resource.toLowerCase()),
     )
   }
   if (status) {
     return new Error(
-      `${resource} request failed (${status}): ${message ?? error.message}`,
+      t(
+        "{0} request failed ({1}): {2}",
+        resource,
+        status,
+        message ?? error.message,
+      ),
     )
   }
   return new Error(
-    `Cannot reach the ${resource} API. Check that the backend is running. ${error.message}`,
+    t(
+      "Cannot reach the {0} API. Check that the backend is running. {1}",
+      resource,
+      error.message,
+    ),
   )
 }
 
