@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import axios from "axios"
 import type {
   analyticsOverviewData,
@@ -11,6 +10,7 @@ import type {
   dashboardReadVisitsByLanguageData,
 } from "@/client"
 import { AnalyticsService, DashboardService } from "@/client"
+import { t } from "@/i18n/locale"
 
 import { toApiError, unwrapApi } from "./api-errors"
 

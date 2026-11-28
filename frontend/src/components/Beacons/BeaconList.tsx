@@ -1,9 +1,6 @@
-import { formatLocale, t } from "@/i18n/locale"
 import { Pencil, Radio, Trash2 } from "lucide-react"
-
 import type { BeaconPublic } from "@/client"
 import { EmptyState } from "@/components/Common/AdminPrimitives"
-
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -14,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { formatLocale, t } from "@/i18n/locale"
 import type { Site } from "@/services/sites"
 
 interface BeaconListProps {

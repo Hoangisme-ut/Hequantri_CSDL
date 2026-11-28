@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Languages } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -15,6 +14,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
+import { t } from "@/i18n/locale"
 import {
   type SiteTranslationInput,
   siteTranslationsService,
@@ -43,7 +43,7 @@ export function SiteTranslationDialog({
       setLanguageCode("vi")
       setEnglishDraft(null)
     }
-  }, [open, site?.id])
+  }, [open])
 
   const languagesQuery = useQuery({
     queryKey: ["languages", "active"],

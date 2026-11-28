@@ -1,9 +1,8 @@
-import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Plus, X } from "lucide-react"
 import { useState } from "react"
-
 import type { MediaCreate, MediaPublic, MediaUpdate } from "@/client"
+import { t } from "@/i18n/locale"
 import { mediaKeys, mediaService } from "@/services/media"
 import { translationsService } from "@/services/translations"
 

@@ -1,10 +1,9 @@
-import { t } from "@/i18n/locale"
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
-
 import AppSidebar from "@/components/Sidebar/AppSidebar"
 import { Topbar } from "@/components/Sidebar/Topbar"
 import { Badge } from "@/components/ui/badge"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import { t } from "@/i18n/locale"
 
 export const Route = createFileRoute("/preview")({
   beforeLoad: () => {

@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import {
   Archive,
   BarChart3,
@@ -9,7 +8,6 @@ import {
   Shield,
   UsersRound,
 } from "lucide-react"
-
 import { MetricCard } from "@/components/Common/AdminPrimitives"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -21,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { t } from "@/i18n/locale"
 
 export type PreviewScreenName =
   | "sites"

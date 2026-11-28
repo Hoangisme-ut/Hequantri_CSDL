@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import {
   ArtifactsService,
   type ArtifactTranslationBase,
@@ -6,6 +5,7 @@ import {
   type LanguagePublic,
   LanguagesService,
 } from "@/client"
+import { t } from "@/i18n/locale"
 import { unwrapApi } from "./api-errors"
 
 export const languageKeys = {

@@ -1,8 +1,6 @@
-import { t } from "@/i18n/locale"
 import { createFileRoute } from "@tanstack/react-router"
 import { LockKeyhole, ShieldCheck, UserRound } from "lucide-react"
 import { useState } from "react"
-
 import { useTheme } from "@/components/theme-provider"
 import ChangePassword from "@/components/UserSettings/ChangePassword"
 import DeleteAccount from "@/components/UserSettings/DeleteAccount"
@@ -11,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import useAuth from "@/hooks/useAuth"
+import { t } from "@/i18n/locale"
 import { getInitials } from "@/utils"
 
 export const Route = createFileRoute("/_layout/account")({

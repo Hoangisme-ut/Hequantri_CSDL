@@ -1,9 +1,8 @@
-import { t } from "@/i18n/locale"
 import type { ColumnDef } from "@tanstack/react-table"
-
 import type { UserPublic } from "@/client"
 import type { DataTableFeatures } from "@/components/Common/DataTable"
 import { Badge } from "@/components/ui/badge"
+import { t } from "@/i18n/locale"
 import { cn } from "@/lib/utils"
 import { UserActionsMenu } from "./UserActionsMenu"
 

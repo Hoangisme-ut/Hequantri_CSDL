@@ -1,7 +1,7 @@
-import { formatLocale, t } from "@/i18n/locale"
 import { useQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { Archive, MapPin, MessageSquare, Radio } from "lucide-react"
+import { DashboardService } from "@/client"
 
 import {
   EmptyState,
@@ -11,12 +11,12 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import useAuth from "@/hooks/useAuth"
+import { formatLocale, t } from "@/i18n/locale"
+import { unwrapApi } from "@/services/api-errors"
 import { artifactsService } from "@/services/artifacts"
 import { beaconsService } from "@/services/beacon"
 import { feedbackService } from "@/services/feedback"
 import { sitesService } from "@/services/sites"
-import { DashboardService } from "@/client"
-import { unwrapApi } from "@/services/api-errors"
 
 export const Route = createFileRoute("/_layout/")({
   component: Dashboard,

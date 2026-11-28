@@ -1,10 +1,8 @@
-import { supportedConsoleLocale, t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { isAxiosError } from "axios"
 import { type FormEvent, useState } from "react"
 import { toast } from "sonner"
-
 import {
   type LanguageCreate,
   type LanguagePublic,
@@ -30,6 +28,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { supportedConsoleLocale, t } from "@/i18n/locale"
 import { languageKeys } from "@/services/translations"
 
 export const Route = createFileRoute("/_layout/languages")({

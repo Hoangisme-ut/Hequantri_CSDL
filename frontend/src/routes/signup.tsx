@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   createFileRoute,
@@ -20,6 +19,7 @@ import { Input } from "@/components/ui/input"
 import { LoadingButton } from "@/components/ui/loading-button"
 import { PasswordInput } from "@/components/ui/password-input"
 import useAuth, { isLoggedIn } from "@/hooks/useAuth"
+import { t } from "@/i18n/locale"
 
 const formSchema = z
   .object({

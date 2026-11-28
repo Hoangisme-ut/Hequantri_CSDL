@@ -1,8 +1,6 @@
-import { t } from "@/i18n/locale"
 import { useQueryClient } from "@tanstack/react-query"
 import { Link as RouterLink, useRouterState } from "@tanstack/react-router"
 import { Bell, Moon, RefreshCw, Sun } from "lucide-react"
-
 import { useTheme } from "@/components/theme-provider"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -15,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import useAuth from "@/hooks/useAuth"
+import { t } from "@/i18n/locale"
 import { getInitials } from "@/utils"
 
 const pageDetails: Record<string, { title: string; subtitle: string }> = {

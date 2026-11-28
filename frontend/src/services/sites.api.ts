@@ -1,6 +1,6 @@
-import { t } from "@/i18n/locale"
 import { AxiosError } from "axios"
 import { type SitePublic, SitesService } from "@/client"
+import { t } from "@/i18n/locale"
 import type { Site, SiteInput, SiteListFilters, SiteService } from "./sites"
 
 function normalizeSite(site: SitePublic): Site {

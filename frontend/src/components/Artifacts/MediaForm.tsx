@@ -1,6 +1,6 @@
-import { t } from "@/i18n/locale"
 import { type FormEvent, useEffect, useState } from "react"
 import type { LanguagePublic, MediaCreate, MediaPublic } from "@/client"
+import { t } from "@/i18n/locale"
 
 type MediaType = "image" | "video" | "audio"
 

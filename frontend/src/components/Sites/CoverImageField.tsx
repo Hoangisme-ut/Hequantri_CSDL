@@ -1,8 +1,7 @@
-import { t } from "@/i18n/locale"
 import { ImageOff, ImagePlus } from "lucide-react"
 import { useState } from "react"
-
 import { Input } from "@/components/ui/input"
+import { t } from "@/i18n/locale"
 import { isValidCoverImageUrl } from "@/services/site-validation"
 
 export function CoverImageField({

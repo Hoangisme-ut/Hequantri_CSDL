@@ -1,7 +1,5 @@
-import { t } from "@/i18n/locale"
 import { Link as RouterLink, useRouterState } from "@tanstack/react-router"
 import type { LucideIcon } from "lucide-react"
-
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -10,6 +8,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { t } from "@/i18n/locale"
 
 export type Item = {
   icon: LucideIcon

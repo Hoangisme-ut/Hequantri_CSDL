@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import {
   ExternalLink,
   FileImage,
@@ -7,11 +6,11 @@ import {
   Trash2,
   Video,
 } from "lucide-react"
-
 import type { LanguagePublic, MediaPublic } from "@/client"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
+import { t } from "@/i18n/locale"
 
 type MediaListProps = {
   media: MediaPublic[]

@@ -1,9 +1,7 @@
-import { t } from "@/i18n/locale"
 import { useQuery } from "@tanstack/react-query"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Shield, Users } from "lucide-react"
 import { useMemo, useState } from "react"
-
 import {
   type RolePublic,
   RolesService,
@@ -22,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import useAuth from "@/hooks/useAuth"
+import { t } from "@/i18n/locale"
 
 export const Route = createFileRoute("/_layout/admin")({
   component: Admin,

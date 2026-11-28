@@ -1,5 +1,5 @@
-import { t } from "@/i18n/locale"
 import { AxiosError } from "axios"
+import { t } from "@/i18n/locale"
 
 function extractErrorMessage(err: Error): string {
   if (err instanceof AxiosError) {

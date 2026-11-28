@@ -1,6 +1,6 @@
-import { t } from "@/i18n/locale"
 // source: https://usehooks-ts.com/react-hook/use-copy-to-clipboard
 import { useCallback, useState } from "react"
+import { t } from "@/i18n/locale"
 
 type CopiedValue = string | null
 

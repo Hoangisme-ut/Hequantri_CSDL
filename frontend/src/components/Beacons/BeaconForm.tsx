@@ -1,10 +1,9 @@
-import { t } from "@/i18n/locale"
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
-
 import type { BeaconCreate, BeaconPublic } from "@/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { t } from "@/i18n/locale"
 import { artifactKeys, artifactsService } from "@/services/artifacts"
 import { sitesService } from "@/services/sites"
 
@@ -195,9 +194,13 @@ export default function BeaconForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
+        <label
+          htmlFor="beacon-proximity-uuid"
+          className="grid gap-1.5 text-sm font-medium sm:col-span-2"
+        >
           {t("Proximity UUID")}{" "}
           <Input
+            id="beacon-proximity-uuid"
             value={draft.proximity_uuid}
             onChange={(event) =>
               updateField("proximity_uuid", event.target.value)
@@ -212,9 +215,13 @@ export default function BeaconForm({
           </span>
         </label>
 
-        <label className="grid gap-1.5 text-sm font-medium">
+        <label
+          htmlFor="beacon-major"
+          className="grid gap-1.5 text-sm font-medium"
+        >
           Major
           <Input
+            id="beacon-major"
             type="number"
             min={0}
             max={65535}
@@ -227,9 +234,13 @@ export default function BeaconForm({
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-medium">
+        <label
+          htmlFor="beacon-minor"
+          className="grid gap-1.5 text-sm font-medium"
+        >
           Minor
           <Input
+            id="beacon-minor"
             type="number"
             min={0}
             max={65535}
@@ -306,9 +317,13 @@ export default function BeaconForm({
           </span>
         </label>
 
-        <label className="grid gap-1.5 text-sm font-medium">
+        <label
+          htmlFor="beacon-tx-power"
+          className="grid gap-1.5 text-sm font-medium"
+        >
           {t("TX Power")}{" "}
           <Input
+            id="beacon-tx-power"
             type="number"
             step="any"
             value={draft.tx_power}
@@ -318,9 +333,13 @@ export default function BeaconForm({
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-medium">
+        <label
+          htmlFor="beacon-rssi-threshold"
+          className="grid gap-1.5 text-sm font-medium"
+        >
           {t("RSSI Threshold")}{" "}
           <Input
+            id="beacon-rssi-threshold"
             type="number"
             step="any"
             value={draft.rssi_threshold}

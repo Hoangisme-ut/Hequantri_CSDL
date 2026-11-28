@@ -1,4 +1,5 @@
 import { t } from "@/i18n/locale"
+
 interface AuthLayoutProps {
   children: React.ReactNode
 }

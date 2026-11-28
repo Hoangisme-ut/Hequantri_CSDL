@@ -1,6 +1,6 @@
-import { t } from "@/i18n/locale"
 import { FaGithub, FaLinkedinIn } from "react-icons/fa"
 import { FaXTwitter } from "react-icons/fa6"
+import { t } from "@/i18n/locale"
 
 const socialLinks = [
   {

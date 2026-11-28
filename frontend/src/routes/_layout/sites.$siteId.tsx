@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowLeft, MapPin, Save } from "lucide-react"
@@ -11,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
+import { t } from "@/i18n/locale"
 import { validateSiteInput } from "@/services/site-validation"
 import { type SiteInput, sitesService } from "@/services/sites"
 

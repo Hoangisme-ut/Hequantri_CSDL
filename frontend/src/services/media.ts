@@ -1,10 +1,10 @@
-import { t } from "@/i18n/locale"
 import {
   type MediaCreate,
   type MediaPublic,
   MediaService,
   type MediaUpdate,
 } from "@/client"
+import { t } from "@/i18n/locale"
 import { unwrapApi } from "./api-errors"
 
 export const mediaKeys = {

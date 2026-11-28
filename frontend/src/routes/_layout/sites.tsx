@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   createFileRoute,
@@ -33,6 +32,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { t } from "@/i18n/locale"
 import { filterSites, validateSiteInput } from "@/services/site-validation"
 import { type Site, type SiteInput, sitesService } from "@/services/sites"
 

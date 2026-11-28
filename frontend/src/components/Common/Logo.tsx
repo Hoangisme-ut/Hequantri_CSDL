@@ -1,6 +1,6 @@
-import { t } from "@/i18n/locale"
 import { Link } from "@tanstack/react-router"
 import { Landmark } from "lucide-react"
+import { t } from "@/i18n/locale"
 
 import { cn } from "@/lib/utils"
 

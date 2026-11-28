@@ -1,4 +1,3 @@
-import { formatLocale, t } from "@/i18n/locale"
 import {
   skipToken,
   useMutation,
@@ -43,6 +42,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { formatLocale, t } from "@/i18n/locale"
 import { analyticsService } from "@/services/analytics"
 import {
   FeedbackConflictError,

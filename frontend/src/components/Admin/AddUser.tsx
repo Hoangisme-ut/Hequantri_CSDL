@@ -1,11 +1,9 @@
-import { t } from "@/i18n/locale"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Plus } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-
 import {
   type RolePublic,
   RolesService,
@@ -42,6 +40,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import useCustomToast from "@/hooks/useCustomToast"
+import { t } from "@/i18n/locale"
 import { handleError } from "@/utils"
 
 const formSchema = z

@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation } from "@tanstack/react-query"
 import { createFileRoute, Link as RouterLink } from "@tanstack/react-router"
@@ -14,7 +13,6 @@ import {
 import { useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-
 import { LoginService } from "@/client"
 import { AuthLayout } from "@/components/Common/AuthLayout"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -28,6 +26,7 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { LoadingButton } from "@/components/ui/loading-button"
+import { t } from "@/i18n/locale"
 import { cn } from "@/lib/utils"
 
 const searchSchema = z.object({

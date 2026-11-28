@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import {
   type ArtifactContentPublic,
   type ArtifactCreate,
@@ -8,6 +7,7 @@ import {
   type ArtifactUpdate,
   type artifactsReadArtifactsData,
 } from "@/client"
+import { t } from "@/i18n/locale"
 import { unwrapApi } from "./api-errors"
 
 export type ArtifactFilters = NonNullable<artifactsReadArtifactsData["query"]>

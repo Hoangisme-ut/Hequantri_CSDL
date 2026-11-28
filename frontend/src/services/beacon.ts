@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import {
   type BeaconCreate,
   type BeaconPublic,
@@ -6,6 +5,7 @@ import {
   BeaconsService,
   type BeaconUpdate,
 } from "@/client"
+import { t } from "@/i18n/locale"
 
 import { unwrapApi } from "./api-errors"
 

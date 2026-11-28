@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import {
   Bell,
@@ -8,12 +7,12 @@ import {
   Settings2,
 } from "lucide-react"
 import { useId, useState } from "react"
-
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
+import { t } from "@/i18n/locale"
 
 export const Route = createFileRoute("/_layout/settings")({
   component: SettingsPage,

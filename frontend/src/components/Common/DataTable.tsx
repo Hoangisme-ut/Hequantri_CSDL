@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import {
   type ColumnDef,
   createPaginatedRowModel,
@@ -14,7 +13,6 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react"
-
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -31,6 +29,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { t } from "@/i18n/locale"
 
 const dataTableFeatures = tableFeatures({
   rowPaginationFeature,

@@ -1,7 +1,5 @@
-import { t } from "@/i18n/locale"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
-
 import { UsersService } from "@/client"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,6 +15,7 @@ import {
 import { LoadingButton } from "@/components/ui/loading-button"
 import useAuth from "@/hooks/useAuth"
 import useCustomToast from "@/hooks/useCustomToast"
+import { t } from "@/i18n/locale"
 import { handleError } from "@/utils"
 
 const DeleteConfirmation = () => {

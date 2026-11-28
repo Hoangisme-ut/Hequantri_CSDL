@@ -1,7 +1,7 @@
-import { t } from "@/i18n/locale"
 import { useQueryClient } from "@tanstack/react-query"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { ShieldX } from "lucide-react"
+import { t } from "@/i18n/locale"
 
 export const Route = createFileRoute("/forbidden")({
   component: Forbidden,

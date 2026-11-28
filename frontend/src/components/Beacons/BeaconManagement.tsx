@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   AlertCircle,
@@ -11,7 +10,6 @@ import {
 } from "lucide-react"
 import { useMemo, useState } from "react"
 import { toast } from "sonner"
-
 import type { BeaconCreate, BeaconPublic } from "@/client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -23,6 +21,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { t } from "@/i18n/locale"
 import { artifactsService } from "@/services/artifacts"
 import { beaconKeys, beaconsService } from "@/services/beacon"
 import { sitesService } from "@/services/sites"

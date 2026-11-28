@@ -1,6 +1,6 @@
-import { t } from "@/i18n/locale"
 import { Link } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
+import { t } from "@/i18n/locale"
 
 const ErrorComponent = () => {
   return (

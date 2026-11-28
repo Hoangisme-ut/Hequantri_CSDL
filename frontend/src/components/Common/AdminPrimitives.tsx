@@ -1,10 +1,9 @@
-import { t } from "@/i18n/locale"
 import type { LucideIcon } from "lucide-react"
 import { CircleHelp, Database, Inbox } from "lucide-react"
-
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { t } from "@/i18n/locale"
 
 export function MetricCard({
   label,

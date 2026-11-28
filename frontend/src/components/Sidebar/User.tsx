@@ -1,7 +1,5 @@
-import { t } from "@/i18n/locale"
 import { Link as RouterLink } from "@tanstack/react-router"
 import { ChevronsUpDown, LogOut, UserRound } from "lucide-react"
-
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -18,6 +16,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import useAuth from "@/hooks/useAuth"
+import { t } from "@/i18n/locale"
 import { getInitials } from "@/utils"
 
 interface UserInfoProps {

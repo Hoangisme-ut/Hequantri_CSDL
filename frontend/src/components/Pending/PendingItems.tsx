@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
@@ -8,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { t } from "@/i18n/locale"
 
 const PendingItems = () => (
   <Table>

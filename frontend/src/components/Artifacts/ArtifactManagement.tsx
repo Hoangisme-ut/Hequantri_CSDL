@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   Archive,
@@ -40,6 +39,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { t } from "@/i18n/locale"
 import { artifactKeys, artifactsService } from "@/services/artifacts"
 import { sitesService } from "@/services/sites"
 import {

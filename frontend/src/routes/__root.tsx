@@ -1,8 +1,5 @@
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { useQuery } from "@tanstack/react-query"
-import { useEffect } from "react"
-import { syncConsoleLocale } from "@/i18n/locale"
-import { languageKeys, translationsService } from "@/services/translations"
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import {
   createRootRoute,
   HeadContent,
@@ -10,9 +7,11 @@ import {
   useRouterState,
 } from "@tanstack/react-router"
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools"
-
+import { useEffect } from "react"
 import ErrorComponent from "@/components/Common/ErrorComponent"
 import NotFound from "@/components/Common/NotFound"
+import { syncConsoleLocale } from "@/i18n/locale"
+import { languageKeys, translationsService } from "@/services/translations"
 
 export const Route = createRootRoute({
   component: RootComponent,

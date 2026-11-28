@@ -1,4 +1,3 @@
-import { t } from "@/i18n/locale"
 import {
   Archive,
   Bell,
@@ -13,7 +12,6 @@ import {
   Users,
   UsersRound,
 } from "lucide-react"
-
 import { Logo } from "@/components/Common/Logo"
 import {
   Sidebar,
@@ -22,6 +20,7 @@ import {
   SidebarHeader,
 } from "@/components/ui/sidebar"
 import useAuth from "@/hooks/useAuth"
+import { t } from "@/i18n/locale"
 import { type Item, Main } from "./Main"
 import { User } from "./User"
 

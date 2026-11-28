@@ -1,5 +1,5 @@
-import { t } from "@/i18n/locale"
 import axios, { AxiosError } from "axios"
+import { t } from "@/i18n/locale"
 import type { Site } from "@/services/sites"
 
 export type SiteTranslationInput = Pick<
