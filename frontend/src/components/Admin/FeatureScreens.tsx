@@ -1,3 +1,4 @@
+import { formatLocale, t } from "@/i18n/locale"
 import {
   skipToken,
   useMutation,
@@ -104,7 +105,7 @@ function getDefaultDateRange() {
 }
 
 function getDateRangeError(from: string, to: string): string | null {
-  if (!from || !to) return "Choose both dates."
+  if (!from || !to) return t("Choose both dates.")
 
   const dates = [from, to].map((value) => new Date(`${value}T00:00:00Z`))
   if (
@@ -118,9 +119,9 @@ function getDateRangeError(from: string, to: string): string | null {
   ) {
     return "Enter valid dates in YYYY-MM-DD format."
   }
-  if (from > to) return "The start date must not be later than the end date."
+  if (from > to) return t("The start date must not be later than the end date.")
   if ((dates[1].getTime() - dates[0].getTime()) / 86400000 + 1 > 366) {
-    return "Choose a range of at most 366 days."
+    return t("Choose a range of at most 366 days.")
   }
   return null
 }
@@ -234,7 +235,7 @@ export function AnalyticsScreen() {
 
   const maxDailyViews = Math.max(1, ...dailyVisits.map((item) => item.views))
 
-  const numberFormat = new Intl.NumberFormat("vi-VN")
+  const numberFormat = new Intl.NumberFormat(formatLocale)
 
   const handleExportPdf = async () => {
     if (!analyticsFilters) return
@@ -243,10 +244,12 @@ export function AnalyticsScreen() {
 
     try {
       await analyticsService.exportPdf(analyticsFilters)
-      toast.success("PDF report exported successfully.")
+      toast.success(t("PDF report exported successfully."))
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Unable to export PDF report.",
+        error instanceof Error
+          ? error.message
+          : t("Unable to export PDF report."),
       )
     } finally {
       setIsExportingPdf(false)
@@ -260,12 +263,12 @@ export function AnalyticsScreen() {
 
     try {
       await analyticsService.exportExcel(analyticsFilters)
-      toast.success("Excel report exported successfully.")
+      toast.success(t("Excel report exported successfully."))
     } catch (error) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Unable to export Excel report.",
+          : t("Unable to export Excel report."),
       )
     } finally {
       setIsExportingExcel(false)
@@ -282,7 +285,7 @@ export function AnalyticsScreen() {
               htmlFor="analytics-from"
               className="text-xs font-medium text-muted-foreground"
             >
-              From date
+              {t("From date")}{" "}
             </label>
             <Input
               id="analytics-from"
@@ -299,7 +302,7 @@ export function AnalyticsScreen() {
               htmlFor="analytics-to"
               className="text-xs font-medium text-muted-foreground"
             >
-              To date
+              {t("To date")}{" "}
             </label>
             <Input
               id="analytics-to"
@@ -316,7 +319,7 @@ export function AnalyticsScreen() {
               htmlFor="analytics-site"
               className="text-xs font-medium text-muted-foreground"
             >
-              Site
+              {t("Site")}{" "}
             </label>
             <select
               id="analytics-site"
@@ -324,7 +327,7 @@ export function AnalyticsScreen() {
               onChange={(event) => setSelectedSiteId(event.target.value)}
               className="h-9 rounded-md border border-input bg-background px-3 text-sm shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <option value="">All sites</option>
+              <option value="">{t("All sites")}</option>
               {siteOptions.map((site) => (
                 <option key={site.site_id} value={site.site_id}>
                   {site.name}
@@ -341,7 +344,7 @@ export function AnalyticsScreen() {
               setSelectedSiteId("")
             }}
           >
-            Reset filters
+            {t("Reset filters")}{" "}
           </Button>
 
           <Button
@@ -355,7 +358,7 @@ export function AnalyticsScreen() {
             ) : (
               <FileText />
             )}
-            {isExportingPdf ? "Exporting PDF..." : "Export PDF"}
+            {isExportingPdf ? t("Exporting PDF...") : t("Export PDF")}
           </Button>
 
           <Button
@@ -369,12 +372,13 @@ export function AnalyticsScreen() {
             ) : (
               <FileSpreadsheet />
             )}
-            {isExportingExcel ? "Exporting Excel..." : "Export Excel"}
+            {isExportingExcel ? t("Exporting Excel...") : t("Export Excel")}
           </Button>
 
           {siteOptionsQuery.isError && (
             <p className="w-full text-xs text-destructive">
-              Unable to load Site options: {siteOptionsQuery.error.message}
+              {t("Unable to load Site options:")}{" "}
+              {siteOptionsQuery.error.message}
             </p>
           )}
 
@@ -389,56 +393,56 @@ export function AnalyticsScreen() {
       {/* Overview metrics */}
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
-          label="Content views"
+          label={t("Content views")}
           value={
             overviewQuery.isPending
               ? "..."
               : overviewQuery.isError
-                ? "Error"
+                ? t("Error")
                 : numberFormat.format(overviewQuery.data?.views ?? 0)
           }
-          detail="Total recorded content views"
+          detail={t("Total recorded content views")}
           icon={UsersRound}
         />
 
         <MetricCard
-          label="Unique users"
+          label={t("Unique users")}
           value={
             overviewQuery.isPending
               ? "..."
               : overviewQuery.isError
-                ? "Error"
+                ? t("Error")
                 : numberFormat.format(overviewQuery.data?.unique_users ?? 0)
           }
-          detail="Unique users in the selected period"
+          detail={t("Unique users in the selected period")}
           icon={UsersRound}
         />
 
         <MetricCard
-          label="Artifacts viewed"
+          label={t("Artifacts viewed")}
           value={
             overviewQuery.isPending
               ? "..."
               : overviewQuery.isError
-                ? "Error"
+                ? t("Error")
                 : numberFormat.format(overviewQuery.data?.artifacts_viewed ?? 0)
           }
-          detail="Artifacts with recorded views"
+          detail={t("Artifacts with recorded views")}
           icon={Archive}
         />
 
         <MetricCard
-          label="Average rating"
+          label={t("Average rating")}
           value={
             summaryQuery.isPending
               ? "..."
               : summaryQuery.isError
-                ? "Error"
+                ? t("Error")
                 : typeof summaryQuery.data?.ratings.average === "number"
                   ? `${summaryQuery.data.ratings.average.toFixed(1)}/5`
                   : "—"
           }
-          detail="Overall rating, not date-filtered"
+          detail={t("Overall rating, not date-filtered")}
           icon={Star}
         />
       </section>
@@ -446,35 +450,37 @@ export function AnalyticsScreen() {
       {/* Daily visits and language */}
       <div className="grid gap-4 xl:grid-cols-[1.35fr_0.85fr]">
         <ScreenCard
-          title="Daily content views"
+          title={t("Daily content views")}
           icon={ChartNoAxesColumnIncreasing}
-          badge={`${dailyVisits.length} days`}
+          badge={t("{0} days", dailyVisits.length)}
         >
           {visitsQuery.isPending ? (
             <div className="p-6 text-center text-sm text-muted-foreground">
-              Loading daily analytics...
+              {t("Loading daily analytics...")}{" "}
             </div>
           ) : visitsQuery.isError ? (
             <EmptyState
-              title="Unable to load daily analytics"
+              title={t("Unable to load daily analytics")}
               description={visitsQuery.error.message}
               icon={CircleAlert}
             />
           ) : dailyVisits.length === 0 ? (
             <EmptyState
-              title="No daily views"
-              description="There are no recorded content views in this date range."
+              title={t("No daily views")}
+              description={t(
+                "There are no recorded content views in this date range.",
+              )}
               icon={ChartNoAxesColumnIncreasing}
             />
           ) : (
             <div className="space-y-4 p-4">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>Daily views</span>
+                <span>{t("Daily views")}</span>
                 <span>
                   {numberFormat.format(
                     dailyVisits.reduce((total, item) => total + item.views, 0),
                   )}{" "}
-                  total views
+                  {t("total views")}{" "}
                 </span>
               </div>
 
@@ -483,7 +489,12 @@ export function AnalyticsScreen() {
                   <div
                     key={item.date}
                     className="group flex h-full min-w-5 flex-1 flex-col items-center justify-end gap-1"
-                    title={`${item.date}: ${numberFormat.format(item.views)} views, ${numberFormat.format(item.unique_users)} unique users`}
+                    title={t(
+                      "{0}: {1} views, {2} unique users",
+                      item.date,
+                      numberFormat.format(item.views),
+                      numberFormat.format(item.unique_users),
+                    )}
                   >
                     <div
                       className="w-full rounded-t-sm bg-primary/80 transition-colors group-hover:bg-primary"
@@ -507,9 +518,11 @@ export function AnalyticsScreen() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Date</TableHead>
-                      <TableHead className="text-right">Views</TableHead>
-                      <TableHead className="text-right">Unique users</TableHead>
+                      <TableHead>{t("Date")}</TableHead>
+                      <TableHead className="text-right">{t("Views")}</TableHead>
+                      <TableHead className="text-right">
+                        {t("Unique users")}
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -533,21 +546,23 @@ export function AnalyticsScreen() {
           )}
         </ScreenCard>
 
-        <ScreenCard title="Visits by language" icon={FileText}>
+        <ScreenCard title={t("Visits by language")} icon={FileText}>
           {languageQuery.isPending ? (
             <div className="p-6 text-center text-sm text-muted-foreground">
-              Loading language statistics...
+              {t("Loading language statistics...")}{" "}
             </div>
           ) : languageQuery.isError ? (
             <EmptyState
-              title="Unable to load language statistics"
+              title={t("Unable to load language statistics")}
               description={languageQuery.error.message}
               icon={CircleAlert}
             />
           ) : languages.length === 0 ? (
             <EmptyState
-              title="No language data"
-              description="No language statistics are available for this period."
+              title={t("No language data")}
+              description={t(
+                "No language statistics are available for this period.",
+              )}
               icon={FileText}
             />
           ) : (
@@ -559,7 +574,7 @@ export function AnalyticsScreen() {
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">
-                      {item.name || item.code || "Unknown language"}
+                      {item.name || item.code || t("Unknown language")}
                     </p>
                     {item.code && (
                       <p className="text-xs text-muted-foreground">
@@ -580,24 +595,26 @@ export function AnalyticsScreen() {
       {/* Site performance and inventory */}
       <div className="grid items-start gap-4 xl:grid-cols-[1.5fr_0.7fr]">
         <ScreenCard
-          title="Performance by Site"
+          title={t("Performance by Site")}
           icon={CalendarDays}
-          badge={`${siteStats.length} sites`}
+          badge={t("{0} sites", siteStats.length)}
         >
           {sitesQuery.isPending ? (
             <div className="p-6 text-center text-sm text-muted-foreground">
-              Loading Site analytics...
+              {t("Loading Site analytics...")}{" "}
             </div>
           ) : sitesQuery.isError ? (
             <EmptyState
-              title="Unable to load Site analytics"
+              title={t("Unable to load Site analytics")}
               description={sitesQuery.error.message}
               icon={CircleAlert}
             />
           ) : siteStats.length === 0 ? (
             <EmptyState
-              title="No Site analytics available"
-              description="There are no recorded views for the selected filters."
+              title={t("No Site analytics available")}
+              description={t(
+                "There are no recorded views for the selected filters.",
+              )}
               icon={CalendarDays}
             />
           ) : (
@@ -605,9 +622,11 @@ export function AnalyticsScreen() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Site name</TableHead>
-                    <TableHead className="text-right">Views</TableHead>
-                    <TableHead className="text-right">Unique users</TableHead>
+                    <TableHead>{t("Site name")}</TableHead>
+                    <TableHead className="text-right">{t("Views")}</TableHead>
+                    <TableHead className="text-right">
+                      {t("Unique users")}
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -635,14 +654,14 @@ export function AnalyticsScreen() {
           )}
         </ScreenCard>
 
-        <ScreenCard title="Inventory Summary" icon={Archive}>
+        <ScreenCard title={t("Inventory Summary")} icon={Archive}>
           {summaryQuery.isPending ? (
             <div className="p-6 text-center text-sm text-muted-foreground">
-              Loading inventory summary...
+              {t("Loading inventory summary...")}{" "}
             </div>
           ) : summaryQuery.isError ? (
             <EmptyState
-              title="Unable to load inventory"
+              title={t("Unable to load inventory")}
               description={summaryQuery.error.message}
               icon={CircleAlert}
             />
@@ -650,9 +669,9 @@ export function AnalyticsScreen() {
             <div className="divide-y divide-border/70">
               {(
                 [
-                  ["Sites", summaryQuery.data.sites],
-                  ["Artifacts", summaryQuery.data.artifacts],
-                  ["Beacons", summaryQuery.data.beacons],
+                  [t("Sites"), summaryQuery.data.sites],
+                  [t("Artifacts"), summaryQuery.data.artifacts],
+                  [t("Beacons"), summaryQuery.data.beacons],
                 ] as const
               ).map(([label, item]) => (
                 <div
@@ -662,7 +681,7 @@ export function AnalyticsScreen() {
                   <div>
                     <p className="text-sm font-medium">{label}</p>
                     <p className="text-xs text-muted-foreground">
-                      {numberFormat.format(item.active)} active
+                      {numberFormat.format(item.active)} {t("Active")}
                     </p>
                   </div>
                   <p className="text-lg font-semibold tabular-nums">
@@ -676,21 +695,23 @@ export function AnalyticsScreen() {
       </div>
 
       {/* Top artifacts */}
-      <ScreenCard title="Top Artifacts" icon={Archive} badge="Top 10">
+      <ScreenCard title={t("Top Artifacts")} icon={Archive} badge={t("Top 10")}>
         {topArtifactsQuery.isPending ? (
           <div className="p-6 text-center text-sm text-muted-foreground">
-            Loading top artifacts...
+            {t("Loading top artifacts...")}{" "}
           </div>
         ) : topArtifactsQuery.isError ? (
           <EmptyState
-            title="Unable to load top artifacts"
+            title={t("Unable to load top artifacts")}
             description={topArtifactsQuery.error.message}
             icon={CircleAlert}
           />
         ) : topArtifacts.length === 0 ? (
           <EmptyState
-            title="No artifact views"
-            description="No artifacts have recorded views in the selected period."
+            title={t("No artifact views")}
+            description={t(
+              "No artifacts have recorded views in the selected period.",
+            )}
             icon={Archive}
           />
         ) : (
@@ -698,10 +719,12 @@ export function AnalyticsScreen() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Artifact code</TableHead>
-                  <TableHead>Artifact ID</TableHead>
-                  <TableHead className="text-right">Views</TableHead>
-                  <TableHead className="text-right">Unique users</TableHead>
+                  <TableHead>{t("Artifact code")}</TableHead>
+                  <TableHead>{t("Artifact ID")}</TableHead>
+                  <TableHead className="text-right">{t("Views")}</TableHead>
+                  <TableHead className="text-right">
+                    {t("Unique users")}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -728,10 +751,9 @@ export function AnalyticsScreen() {
       </ScreenCard>
 
       <p className="text-xs text-muted-foreground">
-        Analytics views represent recorded content-view events. They should not
-        be interpreted as physical visitor counts. Average rating and inventory
-        summary are provided by the Dashboard API; average rating is not
-        filtered by the selected date range or Site.
+        {t(
+          "Analytics views represent recorded content-view events. They should not be interpreted as physical visitor counts. Average rating and inventory summary are provided by the Dashboard API; average rating is not filtered by the selected date range or Site.",
+        )}{" "}
       </p>
     </div>
   )
@@ -748,7 +770,7 @@ function formatFeedbackDate(value?: string | null) {
 
   if (Number.isNaN(date.getTime())) return "—"
 
-  return date.toLocaleString("vi-VN", {
+  return date.toLocaleString(formatLocale, {
     dateStyle: "short",
     timeStyle: "short",
   })
@@ -757,13 +779,13 @@ function formatFeedbackDate(value?: string | null) {
 function getStatusLabel(status?: string | null) {
   switch (status) {
     case "pending":
-      return "Pending"
+      return t("Pending")
     case "approved":
-      return "Approved"
+      return t("Approved")
     case "hidden":
-      return "Hidden"
+      return t("Hidden")
     default:
-      return "Unknown"
+      return t("Unknown")
   }
 }
 
@@ -830,7 +852,7 @@ export function FeedbackScreen() {
         queryKey: feedbackKeys.all,
       })
 
-      toast.success("Feedback status updated successfully.")
+      toast.success(t("Feedback status updated successfully."))
     },
 
     onError: async (error) => {
@@ -841,10 +863,14 @@ export function FeedbackScreen() {
       if (
         error instanceof FeedbackConflictError ||
         (error instanceof Error &&
-          error.message.includes("Feedback changed; reload before moderating"))
+          error.message.includes(
+            t("Feedback changed; reload before moderating"),
+          ))
       ) {
         toast.warning(
-          "Feedback has changed. The latest data has been reloaded. Please review it again.",
+          t(
+            "Feedback has changed. The latest data has been reloaded. Please review it again.",
+          ),
         )
         return
       }
@@ -852,7 +878,7 @@ export function FeedbackScreen() {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Unable to update feedback status.",
+          : t("Unable to update feedback status."),
       )
     },
   })
@@ -861,7 +887,7 @@ export function FeedbackScreen() {
     (moderationMutation.error instanceof FeedbackConflictError ||
       (moderationMutation.error instanceof Error &&
         moderationMutation.error.message.includes(
-          "Feedback changed; reload before moderating",
+          t("Feedback changed; reload before moderating"),
         )))
   const moderationBlocked =
     moderationMutation.isPending ||
@@ -919,8 +945,8 @@ export function FeedbackScreen() {
 
           <Input
             className="pl-9"
-            placeholder="Search feedback..."
-            aria-label="Search feedback"
+            placeholder={t("Search feedback...")}
+            aria-label={t("Search feedback")}
             value={search}
             onChange={(event) => handleSearchChange(event.target.value)}
           />
@@ -929,10 +955,10 @@ export function FeedbackScreen() {
         <div className="flex flex-wrap gap-1 sm:ml-auto">
           {(
             [
-              ["all", "All"],
-              ["pending", "Pending"],
-              ["approved", "Approved"],
-              ["hidden", "Hidden"],
+              ["all", t("All")],
+              ["pending", t("Pending")],
+              ["approved", t("Approved")],
+              ["hidden", t("Hidden")],
             ] as const
           ).map(([value, label]) => (
             <Button
@@ -949,15 +975,21 @@ export function FeedbackScreen() {
 
       {/* Summary */}
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Badge variant="secondary">{pendingCount} Pending</Badge>
+        <Badge variant="secondary">
+          {pendingCount} {t("Pending")}
+        </Badge>
 
-        <Badge variant="secondary">{approvedCount} Approved</Badge>
+        <Badge variant="secondary">
+          {approvedCount} {t("Approved")}
+        </Badge>
 
-        <Badge variant="secondary">{hiddenCount} Hidden</Badge>
+        <Badge variant="secondary">
+          {hiddenCount} {t("Hidden")}
+        </Badge>
 
         <span className="text-xs text-muted-foreground">
-          Showing {feedbacks.length} of {totalCount} matching submissions on
-          this page
+          {t("Showing")} {feedbacks.length} {t("of")} {totalCount}{" "}
+          {t("matching submissions on this page")}{" "}
         </span>
       </div>
 
@@ -965,24 +997,26 @@ export function FeedbackScreen() {
       <div className="grid items-start gap-4 xl:grid-cols-[1.05fr_0.95fr]">
         {/* Feedback table */}
         <ScreenCard
-          title="Visitor Feedback"
+          title={t("Visitor Feedback")}
           icon={MessageSquare}
-          badge={`${totalCount} submissions`}
+          badge={t("{0} submissions", totalCount)}
         >
           {feedbackQuery.isPending ? (
             <div className="p-6 text-center text-sm text-muted-foreground">
-              Loading feedback...
+              {t("Loading feedback...")}{" "}
             </div>
           ) : feedbackQuery.isError ? (
             <EmptyState
-              title="Unable to load feedback"
+              title={t("Unable to load feedback")}
               description={feedbackQuery.error.message}
               icon={CircleAlert}
             />
           ) : feedbacks.length === 0 ? (
             <EmptyState
-              title="No feedback submissions"
-              description="There are no feedback records matching your search or filter."
+              title={t("No feedback submissions")}
+              description={t(
+                "There are no feedback records matching your search or filter.",
+              )}
               icon={MessageSquare}
             />
           ) : (
@@ -991,11 +1025,11 @@ export function FeedbackScreen() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Visitor</TableHead>
-                      <TableHead>Artifact / Site</TableHead>
-                      <TableHead>Rating</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Date</TableHead>
+                      <TableHead>{t("Visitor")}</TableHead>
+                      <TableHead>{t("Artifact / Site")}</TableHead>
+                      <TableHead>{t("Rating")}</TableHead>
+                      <TableHead>{t("Status")}</TableHead>
+                      <TableHead>{t("Date")}</TableHead>
                     </TableRow>
                   </TableHeader>
 
@@ -1011,7 +1045,7 @@ export function FeedbackScreen() {
                         <TableCell>
                           <div className="min-w-[130px]">
                             <p className="font-medium">
-                              {feedback.visitor_name || "Anonymous"}
+                              {feedback.visitor_name || t("Anonymous")}
                             </p>
                             <p className="max-w-[160px] truncate text-xs text-muted-foreground">
                               {feedback.visitor_email}
@@ -1053,7 +1087,7 @@ export function FeedbackScreen() {
               {/* Pagination */}
               <div className="flex items-center justify-between border-t border-border/70 px-4 py-3">
                 <span className="text-xs text-muted-foreground">
-                  Page {page + 1} of {Math.max(totalPages, 1)}
+                  {t("Page")} {page + 1} {t("of")} {Math.max(totalPages, 1)}
                 </span>
 
                 <div className="flex gap-2">
@@ -1067,7 +1101,7 @@ export function FeedbackScreen() {
                     }}
                   >
                     <ChevronLeft />
-                    Previous
+                    {t("Previous")}{" "}
                   </Button>
 
                   <Button
@@ -1081,8 +1115,7 @@ export function FeedbackScreen() {
                       setSelectedId(null)
                     }}
                   >
-                    Next
-                    <ChevronRight />
+                    {t("Next")} <ChevronRight />
                   </Button>
                 </div>
               </div>
@@ -1093,14 +1126,16 @@ export function FeedbackScreen() {
         {/* Detail and moderation */}
         <div className="flex flex-col gap-4">
           <ScreenCard
-            title="Submission Detail"
+            title={t("Submission Detail")}
             icon={FileText}
-            badge={selectedFeedback ? "Selected" : "No selection"}
+            badge={selectedFeedback ? t("Selected") : t("No selection")}
           >
             {!selectedFeedback ? (
               <EmptyState
-                title="Select a submission"
-                description="Choose a feedback record to review its details."
+                title={t("Select a submission")}
+                description={t(
+                  "Choose a feedback record to review its details.",
+                )}
                 icon={FileText}
               />
             ) : (
@@ -1108,7 +1143,7 @@ export function FeedbackScreen() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p className="font-semibold">
-                      {selectedFeedback.visitor_name || "Anonymous"}
+                      {selectedFeedback.visitor_name || t("Anonymous")}
                     </p>
                     <p className="text-sm text-muted-foreground">
                       {selectedFeedback.visitor_email}
@@ -1120,7 +1155,9 @@ export function FeedbackScreen() {
 
                 <div className="grid gap-3 rounded-lg border border-border/70 p-3 sm:grid-cols-2">
                   <div>
-                    <p className="text-xs text-muted-foreground">Artifact</p>
+                    <p className="text-xs text-muted-foreground">
+                      {t("Artifact")}
+                    </p>
                     <p className="text-sm font-medium">
                       {selectedFeedback.artifact_title ||
                         selectedFeedback.artifact_code}
@@ -1131,7 +1168,7 @@ export function FeedbackScreen() {
                   </div>
 
                   <div>
-                    <p className="text-xs text-muted-foreground">Site</p>
+                    <p className="text-xs text-muted-foreground">{t("Site")}</p>
                     <p className="text-sm font-medium">
                       {selectedFeedback.site_name}
                     </p>
@@ -1139,7 +1176,7 @@ export function FeedbackScreen() {
 
                   <div>
                     <p className="text-xs text-muted-foreground">
-                      Submitted at
+                      {t("Submitted at")}{" "}
                     </p>
                     <p className="text-sm">
                       {formatFeedbackDate(selectedFeedback.created_at)}
@@ -1147,14 +1184,16 @@ export function FeedbackScreen() {
                   </div>
 
                   <div>
-                    <p className="text-xs text-muted-foreground">Feedback ID</p>
+                    <p className="text-xs text-muted-foreground">
+                      {t("Feedback ID")}
+                    </p>
                     <p className="break-all text-xs">{selectedFeedback.id}</p>
                   </div>
                 </div>
 
                 <div>
                   <p className="mb-2 text-xs font-medium text-muted-foreground">
-                    Rating
+                    {t("Rating")}{" "}
                   </p>
 
                   <div className="flex items-center gap-1">
@@ -1177,11 +1216,11 @@ export function FeedbackScreen() {
 
                 <div>
                   <p className="mb-2 text-xs font-medium text-muted-foreground">
-                    Comment
+                    {t("Comment")}{" "}
                   </p>
 
                   <div className="min-h-20 whitespace-pre-wrap rounded-lg bg-muted/50 p-3 text-sm">
-                    {selectedFeedback.comment || "No comment provided."}
+                    {selectedFeedback.comment || t("No comment provided.")}
                   </div>
                 </div>
               </div>
@@ -1190,7 +1229,9 @@ export function FeedbackScreen() {
 
           <Card className="gap-0 border-border/70 bg-card shadow-sm">
             <CardHeader className="border-b border-border/70 px-5 py-3">
-              <CardTitle className="text-sm">Moderation actions</CardTitle>
+              <CardTitle className="text-sm">
+                {t("Moderation actions")}
+              </CardTitle>
             </CardHeader>
 
             <CardContent className="flex flex-wrap gap-2 p-4">
@@ -1204,8 +1245,8 @@ export function FeedbackScreen() {
               >
                 {moderationMutation.isPending &&
                 moderationMutation.variables?.status === "approved"
-                  ? "Approving..."
-                  : "Approve"}
+                  ? t("Approving...")
+                  : t("Approve")}
               </Button>
 
               <Button
@@ -1219,8 +1260,8 @@ export function FeedbackScreen() {
               >
                 {moderationMutation.isPending &&
                 moderationMutation.variables?.status === "hidden"
-                  ? "Hiding..."
-                  : "Hide"}
+                  ? t("Hiding...")
+                  : t("Hide")}
               </Button>
 
               <Button
@@ -1234,8 +1275,8 @@ export function FeedbackScreen() {
               >
                 {moderationMutation.isPending &&
                 moderationMutation.variables?.status === "pending"
-                  ? "Updating..."
-                  : "Set as Pending"}
+                  ? t("Updating...")
+                  : t("Set as Pending")}
               </Button>
             </CardContent>
           </Card>
@@ -1256,12 +1297,13 @@ export function FeedbackScreen() {
               }
               onClick={() => moderationMutation.reset()}
             >
-              I have read the updated feedback
+              {t("I have read the updated feedback")}{" "}
             </Button>
           )}
           <p className="text-xs text-muted-foreground">
-            Admin can change feedback status between Pending, Approved and
-            Hidden. Only approved feedback is displayed publicly.
+            {t(
+              "Admin can change feedback status between Pending, Approved and Hidden. Only approved feedback is displayed publicly.",
+            )}{" "}
           </p>
         </div>
       </div>
@@ -1277,24 +1319,25 @@ export function VisitorsScreen() {
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             className="pl-9"
-            placeholder="Search visitors..."
-            aria-label="Search visitors"
+            placeholder={t("Search visitors...")}
+            aria-label={t("Search visitors")}
             disabled
           />
         </div>
-        <DisabledFilter label="All sites" />
-        <Badge variant="secondary">API pending</Badge>
+        <DisabledFilter label={t("All sites")} />
+        <Badge variant="secondary">{t("API pending")}</Badge>
       </div>
       <Card className="border-border/70 bg-card shadow-sm">
         <CardContent className="flex items-start gap-3 p-4">
           <CircleAlert className="mt-0.5 size-4 shrink-0 text-primary" />
           <div>
             <p className="text-sm font-semibold">
-              Visitor records are not available
+              {t("Visitor records are not available")}{" "}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              The current API does not expose visitor profiles, individual
-              visits or interaction history.
+              {t(
+                "The current API does not expose visitor profiles, individual visits or interaction history.",
+              )}{" "}
             </p>
           </div>
         </CardContent>
@@ -1302,49 +1345,57 @@ export function VisitorsScreen() {
       <div className="grid items-start gap-4 xl:grid-cols-[1.1fr_0.9fr]">
         <div className="flex flex-col gap-4">
           <ScreenCard
-            title="Visitor Directory"
+            title={t("Visitor Directory")}
             icon={UsersRound}
-            badge="No records"
+            badge={t("No records")}
           >
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Visitor</TableHead>
-                    <TableHead>Feedback site</TableHead>
-                    <TableHead>Submission</TableHead>
-                    <TableHead>Date</TableHead>
+                    <TableHead>{t("Visitor")}</TableHead>
+                    <TableHead>{t("Feedback site")}</TableHead>
+                    <TableHead>{t("Submission")}</TableHead>
+                    <TableHead>{t("Date")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody />
               </Table>
             </div>
             <EmptyState
-              title="No visitor records"
-              description="Visitor data will appear when an approved visitor data source is connected."
+              title={t("No visitor records")}
+              description={t(
+                "Visitor data will appear when an approved visitor data source is connected.",
+              )}
               icon={UsersRound}
             />
           </ScreenCard>
           <ApiPendingCard
-            title="Privacy & data context"
-            description="Contact details and individual visit history require a defined data source and privacy scope."
+            title={t("Privacy & data context")}
+            description={t(
+              "Contact details and individual visit history require a defined data source and privacy scope.",
+            )}
           />
         </div>
         <div className="flex flex-col gap-4">
           <ScreenCard
-            title="Visitor details"
+            title={t("Visitor details")}
             icon={UsersRound}
-            badge="No selection"
+            badge={t("No selection")}
           >
             <EmptyState
-              title="Select a visitor"
-              description="Visitor details are shown after a record is available."
+              title={t("Select a visitor")}
+              description={t(
+                "Visitor details are shown after a record is available.",
+              )}
               icon={UsersRound}
             />
           </ScreenCard>
           <ApiPendingCard
-            title="Visit history & interactions"
-            description="Visit timelines and content interactions are not available from the current API."
+            title={t("Visit history & interactions")}
+            description={t(
+              "Visit timelines and content interactions are not available from the current API.",
+            )}
           />
         </div>
       </div>
@@ -1353,12 +1404,12 @@ export function VisitorsScreen() {
 }
 
 export function NotificationsScreen() {
-  const [filter, setFilter] = useState("All")
+  const [filter, setFilter] = useState(t("All"))
   return (
     <div className="flex flex-col gap-4 md:gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-2">
-          {["All", "Unread", "Read"].map((option) => (
+          {[t("All"), t("Unread"), t("Read")].map((option) => (
             <Button
               key={option}
               variant={filter === option ? "default" : "outline"}
@@ -1372,43 +1423,55 @@ export function NotificationsScreen() {
         <Button
           variant="outline"
           disabled
-          title="There are no notifications to update"
+          title={t("There are no notifications to update")}
         >
-          <Bell /> Mark all as read
+          <Bell /> {t("Mark all as read")}{" "}
         </Button>
       </div>
       <div className="grid items-start gap-4 xl:grid-cols-[1.4fr_0.7fr]">
-        <ScreenCard title="Activity Inbox" icon={Bell} badge="0 unread">
+        <ScreenCard
+          title={t("Activity Inbox")}
+          icon={Bell}
+          badge={t("0 unread")}
+        >
           <EmptyState
             title={
-              filter === "All"
-                ? "No notifications available"
-                : `No ${filter.toLocaleLowerCase()} notifications`
+              filter === t("All")
+                ? t("No notifications available")
+                : t("No {0} notifications", filter.toLocaleLowerCase())
             }
-            description="System alerts and read state are not available from the current API."
+            description={t(
+              "System alerts and read state are not available from the current API.",
+            )}
             icon={Bell}
           />
           <div className="border-t border-border/70 px-5 py-3 text-xs text-muted-foreground">
-            Notification delivery and personal read state are waiting for an
-            API.
+            {t(
+              "Notification delivery and personal read state are waiting for an API.",
+            )}{" "}
           </div>
         </ScreenCard>
         <div className="flex flex-col gap-4">
           <ApiPendingCard
-            title="At a glance"
-            description="Connectivity, moderation and publication summaries are not available."
+            title={t("At a glance")}
+            description={t(
+              "Connectivity, moderation and publication summaries are not available.",
+            )}
           />
           <Card className="gap-0 border-border/70 bg-card shadow-sm">
             <CardHeader className="border-b border-border/70 px-5 py-3">
-              <CardTitle className="text-sm">Delivery preferences</CardTitle>
+              <CardTitle className="text-sm">
+                {t("Delivery preferences")}
+              </CardTitle>
             </CardHeader>
             <CardContent className="p-5">
               <p className="text-sm text-muted-foreground">
-                Choose which alerts and digests you receive in Account
-                preferences.
+                {t(
+                  "Choose which alerts and digests you receive in Account preferences.",
+                )}{" "}
               </p>
               <Button className="mt-4" variant="outline" disabled>
-                Manage preferences
+                {t("Manage preferences")}{" "}
               </Button>
             </CardContent>
           </Card>

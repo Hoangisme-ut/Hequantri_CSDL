@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   Archive,
@@ -90,7 +91,7 @@ function artifactPayload(draft: ArtifactDraft) {
 }
 
 function siteName(siteId: string, sites: Array<{ id: string; name: string }>) {
-  return sites.find((site) => site.id === siteId)?.name ?? "Unknown site"
+  return sites.find((site) => site.id === siteId)?.name ?? t("Unknown site")
 }
 
 export function ArtifactManagement() {
@@ -162,19 +163,19 @@ export function ArtifactManagement() {
   const saveArtifact = useMutation({
     mutationFn: () => {
       const payload = artifactPayload(artifactDraft)
-      if (!payload.code) throw new Error("Artifact code is required.")
-      if (!payload.site_id) throw new Error("Select a site.")
+      if (!payload.code) throw new Error(t("Artifact code is required."))
+      if (!payload.site_id) throw new Error(t("Select a site."))
       if (
         payload.latitude !== null &&
         (payload.latitude < -90 || payload.latitude > 90)
       ) {
-        throw new Error("Latitude must be between -90 and 90.")
+        throw new Error(t("Latitude must be between -90 and 90."))
       }
       if (
         payload.longitude !== null &&
         (payload.longitude < -180 || payload.longitude > 180)
       ) {
-        throw new Error("Longitude must be between -180 and 180.")
+        throw new Error(t("Longitude must be between -180 and 180."))
       }
       return editing
         ? artifactsService.update(editing.id, payload satisfies ArtifactUpdate)
@@ -182,10 +183,11 @@ export function ArtifactManagement() {
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: artifactKeys.all })
-      toast.success(editing ? "Artifact updated" : "Artifact created")
+      toast.success(editing ? t("Artifact updated") : t("Artifact created"))
       closeArtifactDialog()
     },
-    onError: (error) => toast.error(error.message || "Could not save artifact"),
+    onError: (error) =>
+      toast.error(error.message || t("Could not save artifact")),
   })
 
   const deactivateArtifact = useMutation({
@@ -193,10 +195,10 @@ export function ArtifactManagement() {
       artifactsService.deactivate(artifact.id),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: artifactKeys.all })
-      toast.success("Artifact deactivated")
+      toast.success(t("Artifact deactivated"))
     },
     onError: (error) =>
-      toast.error(error.message || "Could not deactivate artifact"),
+      toast.error(error.message || t("Could not deactivate artifact")),
   })
 
   function closeArtifactDialog() {
@@ -242,9 +244,9 @@ export function ArtifactManagement() {
     <div className="flex flex-col gap-4 md:gap-5">
       <section className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold">Artifact Management</h2>
+          <h2 className="text-xl font-semibold">{t("Artifact Management")}</h2>
           <p className="text-sm text-muted-foreground">
-            Manage artifact records and their language content.
+            {t("Manage artifact records and their language content.")}{" "}
           </p>
         </div>
         <Button
@@ -253,7 +255,7 @@ export function ArtifactManagement() {
             sitesQuery.isLoading || !sites.some((site) => site.is_active)
           }
         >
-          <Plus /> Add artifact
+          <Plus /> {t("Add artifact")}{" "}
         </Button>
       </section>
 
@@ -267,8 +269,8 @@ export function ArtifactManagement() {
               setSearch(event.target.value)
               setPage(0)
             }}
-            placeholder="Search artifact code"
-            aria-label="Search artifact code"
+            placeholder={t("Search artifact code")}
+            aria-label={t("Search artifact code")}
           />
         </div>
         <select
@@ -278,9 +280,9 @@ export function ArtifactManagement() {
             setSiteFilter(event.target.value)
             setPage(0)
           }}
-          aria-label="Filter by site"
+          aria-label={t("Filter by site")}
         >
-          <option value="">All sites</option>
+          <option value="">{t("All sites")}</option>
           {sites
             .filter((site) => site.is_active)
             .map((site) => (
@@ -296,7 +298,7 @@ export function ArtifactManagement() {
             setLanguageCode(event.target.value)
             setPage(0)
           }}
-          aria-label="Artifact title language"
+          aria-label={t("Artifact title language")}
           disabled={!languagesQuery.data?.length}
         >
           {languagesQuery.data?.map((language) => (
@@ -309,14 +311,14 @@ export function ArtifactManagement() {
 
       {sitesQuery.isError && (
         <ErrorState
-          title="Could not load sites"
+          title={t("Could not load sites")}
           description={sitesQuery.error.message}
           onRetry={() => void sitesQuery.refetch()}
         />
       )}
       {languagesQuery.isError && (
         <ErrorState
-          title="Could not load languages"
+          title={t("Could not load languages")}
           description={languagesQuery.error.message}
           onRetry={() => void languagesQuery.refetch()}
         />
@@ -336,15 +338,17 @@ export function ArtifactManagement() {
           />
         ) : artifacts.length === 0 ? (
           <EmptyState
-            title="No artifacts found"
-            description="Create an artifact or adjust the selected site and search."
+            title={t("No artifacts found")}
+            description={t(
+              "Create an artifact or adjust the selected site and search.",
+            )}
             icon={Archive}
             action={
               <Button
                 onClick={openCreate}
                 disabled={!sites.some((site) => site.is_active)}
               >
-                <Plus /> Add artifact
+                <Plus /> {t("Add artifact")}{" "}
               </Button>
             }
           />
@@ -352,12 +356,15 @@ export function ArtifactManagement() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Code</TableHead>
-                <TableHead>Title ({languageCode || "language"})</TableHead>
-                <TableHead>Site</TableHead>
-                <TableHead>Era</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>{t("Code")}</TableHead>
+                <TableHead>
+                  {t("Title (")}
+                  {languageCode || "language"})
+                </TableHead>
+                <TableHead>{t("Site")}</TableHead>
+                <TableHead>{t("Era")}</TableHead>
+                <TableHead>{t("Status")}</TableHead>
+                <TableHead className="text-right">{t("Actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -367,7 +374,7 @@ export function ArtifactManagement() {
                   <TableCell>
                     {artifact.title || (
                       <span className="text-muted-foreground">
-                        No translation
+                        {t("No translation")}{" "}
                       </span>
                     )}
                   </TableCell>
@@ -377,7 +384,7 @@ export function ArtifactManagement() {
                     <Badge
                       variant={artifact.is_active ? "default" : "secondary"}
                     >
-                      {artifact.is_active ? "Active" : "Inactive"}
+                      {artifact.is_active ? t("Active") : t("Inactive")}
                     </Badge>
                   </TableCell>
                   <TableCell>
@@ -385,7 +392,7 @@ export function ArtifactManagement() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        aria-label={`View ${artifact.code}`}
+                        aria-label={t("View {0}", artifact.code)}
                         onClick={() => openDetails(artifact)}
                       >
                         <Eye />
@@ -393,7 +400,7 @@ export function ArtifactManagement() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        aria-label={`Edit ${artifact.code}`}
+                        aria-label={t("Edit {0}", artifact.code)}
                         onClick={() => openEdit(artifact)}
                       >
                         <Pencil />
@@ -401,7 +408,10 @@ export function ArtifactManagement() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        aria-label={`Manage translations for ${artifact.code}`}
+                        aria-label={t(
+                          "Manage translations for {0}",
+                          artifact.code,
+                        )}
                         onClick={() => setTranslationArtifact(artifact)}
                       >
                         <Languages />
@@ -410,12 +420,15 @@ export function ArtifactManagement() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          aria-label={`Deactivate ${artifact.code}`}
+                          aria-label={t("Deactivate {0}", artifact.code)}
                           disabled={deactivateArtifact.isPending}
                           onClick={() => {
                             if (
                               window.confirm(
-                                `Deactivate artifact ${artifact.code}? The backend will also unassign its linked beacon.`,
+                                t(
+                                  "Deactivate artifact {0}? The backend will also unassign its linked beacon.",
+                                  artifact.code,
+                                ),
                               )
                             )
                               deactivateArtifact.mutate(artifact)
@@ -434,7 +447,7 @@ export function ArtifactManagement() {
       </div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="text-sm text-muted-foreground">
-          Showing {totalArtifacts === 0 ? 0 : page * pageSize + 1}
+          {t("Showing")} {totalArtifacts === 0 ? 0 : page * pageSize + 1}
           {" - "}
           {Math.min((page + 1) * pageSize, totalArtifacts)}
           {" of "}
@@ -442,7 +455,9 @@ export function ArtifactManagement() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm text-muted-foreground">Rows per page</span>
+          <span className="text-sm text-muted-foreground">
+            {t("Rows per page")}
+          </span>
 
           <select
             className="h-9 rounded-md border border-input bg-background px-3 text-sm"
@@ -451,7 +466,7 @@ export function ArtifactManagement() {
               setPageSize(Number(event.target.value))
               setPage(0)
             }}
-            aria-label="Artifacts per page"
+            aria-label={t("Artifacts per page")}
           >
             {[10, 25, 50].map((size) => (
               <option key={size} value={size}>
@@ -461,13 +476,13 @@ export function ArtifactManagement() {
           </select>
 
           <span className="min-w-[90px] text-center text-sm text-muted-foreground">
-            Page {totalPages === 0 ? 0 : page + 1} of {totalPages}
+            {t("Page")} {totalPages === 0 ? 0 : page + 1} {t("of")} {totalPages}
           </span>
 
           <Button
             variant="outline"
             size="icon"
-            aria-label="Previous page"
+            aria-label={t("Previous page")}
             disabled={page === 0 || artifactsQuery.isFetching}
             onClick={() => setPage((current) => Math.max(0, current - 1))}
           >
@@ -477,7 +492,7 @@ export function ArtifactManagement() {
           <Button
             variant="outline"
             size="icon"
-            aria-label="Next page"
+            aria-label={t("Next page")}
             disabled={page + 1 >= totalPages || artifactsQuery.isFetching}
             onClick={() => setPage((current) => current + 1)}
           >
@@ -496,14 +511,15 @@ export function ArtifactManagement() {
           <DialogHeader>
             <DialogTitle>
               {viewOnly
-                ? `Artifact details · ${editing?.code}`
+                ? t("Artifact details · {0}", editing?.code)
                 : editing
-                  ? `Edit ${editing.code}`
-                  : "Add artifact"}
+                  ? t("Edit {0}", editing.code)
+                  : t("Add artifact")}
             </DialogTitle>
             <DialogDescription>
-              Artifact identity and location fields. Language content is managed
-              separately.
+              {t(
+                "Artifact identity and location fields. Language content is managed separately.",
+              )}{" "}
             </DialogDescription>
           </DialogHeader>
           {editing && detailQuery.isLoading ? (
@@ -513,7 +529,7 @@ export function ArtifactManagement() {
             </div>
           ) : editing && detailQuery.isError ? (
             <ErrorState
-              title="Could not load artifact"
+              title={t("Could not load artifact")}
               description={detailQuery.error.message}
               onRetry={() => void detailQuery.refetch()}
             />
@@ -523,7 +539,7 @@ export function ArtifactManagement() {
                 htmlFor="artifact-code"
                 className="grid gap-1.5 text-sm font-medium"
               >
-                Artifact code
+                {t("Artifact code")}{" "}
                 <Input
                   id="artifact-code"
                   required
@@ -542,7 +558,7 @@ export function ArtifactManagement() {
                 htmlFor="artifact-site"
                 className="grid gap-1.5 text-sm font-medium"
               >
-                Site
+                {t("Site")}{" "}
                 <select
                   id="artifact-site"
                   className="h-9 rounded-md border border-input bg-background px-3"
@@ -558,7 +574,7 @@ export function ArtifactManagement() {
                   }
                 >
                   <option value="" disabled>
-                    Select a site
+                    {t("Select a site")}{" "}
                   </option>
                   {sites
                     .filter(
@@ -582,7 +598,7 @@ export function ArtifactManagement() {
                 htmlFor="artifact-era"
                 className="grid gap-1.5 text-sm font-medium"
               >
-                Era
+                {t("Era")}{" "}
                 <Input
                   id="artifact-era"
                   maxLength={100}
@@ -600,7 +616,7 @@ export function ArtifactManagement() {
                 htmlFor="artifact-cover"
                 className="grid gap-1.5 text-sm font-medium"
               >
-                Cover image URL
+                {t("Cover image URL")}{" "}
                 <Input
                   id="artifact-cover"
                   maxLength={500}
@@ -619,7 +635,7 @@ export function ArtifactManagement() {
                 htmlFor="artifact-latitude"
                 className="grid gap-1.5 text-sm font-medium"
               >
-                Latitude
+                {t("Latitude")}{" "}
                 <Input
                   id="artifact-latitude"
                   type="number"
@@ -640,7 +656,7 @@ export function ArtifactManagement() {
                 htmlFor="artifact-longitude"
                 className="grid gap-1.5 text-sm font-medium"
               >
-                Longitude
+                {t("Longitude")}{" "}
                 <Input
                   id="artifact-longitude"
                   type="number"
@@ -669,7 +685,7 @@ export function ArtifactManagement() {
                   }
                   disabled={viewOnly}
                 />{" "}
-                Active
+                {t("Active")}{" "}
               </label>
               {saveArtifact.isError && (
                 <p
@@ -691,7 +707,7 @@ export function ArtifactManagement() {
           )}
           <DialogFooter>
             <Button variant="outline" onClick={closeArtifactDialog}>
-              {viewOnly ? "Close" : "Cancel"}
+              {viewOnly ? t("Close") : t("Cancel")}
             </Button>
             {!viewOnly && (
               <Button
@@ -703,7 +719,7 @@ export function ArtifactManagement() {
                   (editing !== null && !detailQuery.data)
                 }
               >
-                {saveArtifact.isPending ? "Saving…" : "Save artifact"}
+                {saveArtifact.isPending ? t("Saving…") : t("Save artifact")}
               </Button>
             )}
           </DialogFooter>
@@ -761,9 +777,9 @@ function TranslationDialog({
   }
   const saveTranslation = useMutation({
     mutationFn: () => {
-      if (!languageId) throw new Error("Select a language.")
+      if (!languageId) throw new Error(t("Select a language."))
       if (!currentDraft.title.trim())
-        throw new Error("Translation title is required.")
+        throw new Error(t("Translation title is required."))
       return translationsService.upsert(artifact.id, languageId, {
         title: currentDraft.title.trim(),
         description: currentDraft.description.trim() || null,
@@ -782,10 +798,10 @@ function TranslationDialog({
         delete next[languageId]
         return next
       })
-      toast.success("Translation saved")
+      toast.success(t("Translation saved"))
     },
     onError: (error) =>
-      toast.error(error.message || "Could not save translation"),
+      toast.error(error.message || t("Could not save translation")),
   })
   const deleteTranslation = useMutation({
     mutationFn: () => translationsService.remove(artifact.id, languageId),
@@ -801,10 +817,10 @@ function TranslationDialog({
         delete next[languageId]
         return next
       })
-      toast.success("Translation deleted")
+      toast.success(t("Translation deleted"))
     },
     onError: (error) =>
-      toast.error(error.message || "Could not delete translation"),
+      toast.error(error.message || t("Could not delete translation")),
   })
 
   function setField(field: keyof TranslationDraft, value: string) {
@@ -818,23 +834,28 @@ function TranslationDialog({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Translations · {artifact.code}</DialogTitle>
+          <DialogTitle>
+            {t("Translations ·")} {artifact.code}
+          </DialogTitle>
           <DialogDescription>
-            Each language is stored as a translation for this artifact. Nothing
-            is created until you save.
+            {t(
+              "Each language is stored as a translation for this artifact. Nothing is created until you save.",
+            )}{" "}
           </DialogDescription>
         </DialogHeader>
         {languagesLoading ? (
           <Skeleton className="h-10 w-full" />
         ) : languagesError ? (
           <ErrorState
-            title="Could not load languages"
+            title={t("Could not load languages")}
             description={languagesError.message}
           />
         ) : languages.length === 0 ? (
           <EmptyState
-            title="No active languages"
-            description="Add an active language before creating translations."
+            title={t("No active languages")}
+            description={t(
+              "Add an active language before creating translations.",
+            )}
             icon={Languages}
           />
         ) : (
@@ -858,7 +879,7 @@ function TranslationDialog({
               </div>
             ) : translationsQuery.isError ? (
               <ErrorState
-                title="Could not load translations"
+                title={t("Could not load translations")}
                 description={translationsQuery.error.message}
                 onRetry={() => void translationsQuery.refetch()}
               />
@@ -866,14 +887,14 @@ function TranslationDialog({
               <>
                 <p className="text-sm text-muted-foreground">
                   {savedTranslation
-                    ? "Translation exists; saving updates it."
-                    : "No translation for this language yet."}
+                    ? t("Translation exists; saving updates it.")
+                    : t("No translation for this language yet.")}
                 </p>
                 <label
                   htmlFor="translation-title"
                   className="grid gap-1.5 text-sm font-medium"
                 >
-                  Title
+                  {t("Title")}{" "}
                   <Input
                     id="translation-title"
                     required
@@ -886,7 +907,7 @@ function TranslationDialog({
                   htmlFor="translation-description"
                   className="grid gap-1.5 text-sm font-medium"
                 >
-                  Description
+                  {t("Description")}{" "}
                   <textarea
                     id="translation-description"
                     maxLength={2000}
@@ -902,7 +923,7 @@ function TranslationDialog({
                   htmlFor="translation-history"
                   className="grid gap-1.5 text-sm font-medium"
                 >
-                  History content
+                  {t("History content")}{" "}
                   <textarea
                     id="translation-history"
                     rows={6}
@@ -933,17 +954,23 @@ function TranslationDialog({
               onClick={() => {
                 if (
                   window.confirm(
-                    `Delete the ${languages.find((language) => language.id === languageId)?.name ?? "selected language"} translation?`,
+                    t(
+                      "Delete the {0} translation?",
+                      languages.find((language) => language.id === languageId)
+                        ?.name ?? "selected language",
+                    ),
                   )
                 )
                   deleteTranslation.mutate()
               }}
             >
-              {deleteTranslation.isPending ? "Deleting…" : "Delete translation"}
+              {deleteTranslation.isPending
+                ? t("Deleting…")
+                : t("Delete translation")}
             </Button>
           )}
           <Button variant="outline" onClick={onClose}>
-            Close
+            {t("Close")}{" "}
           </Button>
           {languages.length > 0 && !translationsQuery.isError && (
             <Button
@@ -954,7 +981,7 @@ function TranslationDialog({
                 !currentDraft.title.trim()
               }
             >
-              {saveTranslation.isPending ? "Saving…" : "Save translation"}
+              {saveTranslation.isPending ? t("Saving…") : t("Save translation")}
             </Button>
           )}
         </DialogFooter>

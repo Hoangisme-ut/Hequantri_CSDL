@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import type { LucideIcon } from "lucide-react"
 import { CircleHelp, Database, Inbox } from "lucide-react"
 
@@ -75,12 +76,12 @@ export function ApiPendingCard({
       <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-border/70 px-5 py-3">
         <CardTitle className="text-sm font-semibold">{title}</CardTitle>
         <Badge variant="secondary" className="gap-1 text-[10px]">
-          <CircleHelp className="size-3" /> API pending
+          <CircleHelp className="size-3" /> {t("API pending")}{" "}
         </Badge>
       </CardHeader>
       <CardContent className="p-0">
         <EmptyState
-          title="Waiting for a confirmed data source"
+          title={t("Waiting for a confirmed data source")}
           description={description}
           icon={Database}
         />
@@ -90,8 +91,8 @@ export function ApiPendingCard({
 }
 
 export function ErrorState({
-  title = "Couldn't load this information",
-  description = "Check your connection and try again.",
+  title = t("Couldn't load this information"),
+  description = t("Check your connection and try again."),
   onRetry,
 }: {
   title?: string
@@ -104,7 +105,7 @@ export function ErrorState({
       <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       {onRetry && (
         <Button className="mt-4" variant="outline" onClick={onRetry}>
-          Try again
+          {t("Try again")}{" "}
         </Button>
       )}
     </div>

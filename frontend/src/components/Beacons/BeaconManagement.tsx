@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   AlertCircle,
@@ -149,12 +150,12 @@ export function BeaconManagement() {
       await queryClient.invalidateQueries({
         queryKey: beaconKeys.all,
       })
-      toast.success("Beacon created successfully.")
+      toast.success(t("Beacon created successfully."))
       closeDialog()
     },
     onError: (error) => {
       toast.error(
-        error instanceof Error ? error.message : "Failed to create Beacon.",
+        error instanceof Error ? error.message : t("Failed to create Beacon."),
       )
     },
   })
@@ -172,12 +173,12 @@ export function BeaconManagement() {
       await queryClient.invalidateQueries({
         queryKey: beaconKeys.all,
       })
-      toast.success("Beacon updated successfully.")
+      toast.success(t("Beacon updated successfully."))
       closeDialog()
     },
     onError: (error) => {
       toast.error(
-        error instanceof Error ? error.message : "Failed to update Beacon.",
+        error instanceof Error ? error.message : t("Failed to update Beacon."),
       )
     },
   })
@@ -189,11 +190,13 @@ export function BeaconManagement() {
       await queryClient.invalidateQueries({
         queryKey: beaconKeys.all,
       })
-      toast.success("Beacon deactivated successfully.")
+      toast.success(t("Beacon deactivated successfully."))
     },
     onError: (error) => {
       toast.error(
-        error instanceof Error ? error.message : "Failed to deactivate Beacon.",
+        error instanceof Error
+          ? error.message
+          : t("Failed to deactivate Beacon."),
       )
     },
   })
@@ -226,7 +229,11 @@ export function BeaconManagement() {
 
   function handleDeactivate(beacon: BeaconPublic) {
     const confirmed = window.confirm(
-      `Deactivate Beacon ${beacon.major}/${beacon.minor}?\n\nThis action will also unassign its Artifact.`,
+      t(
+        "Deactivate Beacon {0}/{1}?\n\nThis action will also unassign its Artifact.",
+        beacon.major,
+        beacon.minor,
+      ),
     )
 
     if (confirmed) {
@@ -250,48 +257,50 @@ export function BeaconManagement() {
           <div className="flex items-center gap-2">
             <Radio className="h-6 w-6 text-primary" />
             <h1 className="text-2xl font-bold tracking-tight">
-              Beacon Management
+              {t("Beacon Management")}{" "}
             </h1>
           </div>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Manage BLE Beacons and assign them to heritage artifacts.
+            {t(
+              "Manage BLE Beacons and assign them to heritage artifacts.",
+            )}{" "}
           </p>
         </div>
 
         <Button onClick={openCreateDialog}>
           <Plus className="mr-2 h-4 w-4" />
-          Add Beacon
+          {t("Add Beacon")}{" "}
         </Button>
       </div>
 
       {/* Statistics */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          title="Total Beacons"
+          title={t("Total Beacons")}
           value={statistics.total}
-          description="Registered Beacons"
+          description={t("Registered Beacons")}
           icon={<Radio className="h-4 w-4" />}
         />
 
         <StatCard
-          title="Active"
+          title={t("Active")}
           value={statistics.active}
-          description="Currently enabled"
+          description={t("Currently enabled")}
           icon={<Wifi className="h-4 w-4" />}
         />
 
         <StatCard
-          title="Inactive"
+          title={t("Inactive")}
           value={statistics.inactive}
-          description="Currently disabled"
+          description={t("Currently disabled")}
           icon={<WifiOff className="h-4 w-4" />}
         />
 
         <StatCard
-          title="Unassigned"
+          title={t("Unassigned")}
           value={statistics.unassigned}
-          description="Not linked to an Artifact"
+          description={t("Not linked to an Artifact")}
           icon={<Unlink className="h-4 w-4" />}
         />
       </div>
@@ -305,7 +314,9 @@ export function BeaconManagement() {
               <Input
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Search UUID, Major, Minor, Site or Artifact..."
+                placeholder={t(
+                  "Search UUID, Major, Minor, Site or Artifact...",
+                )}
                 className="pl-9"
               />
             </div>
@@ -313,10 +324,10 @@ export function BeaconManagement() {
             <div className="flex flex-wrap gap-2">
               {(
                 [
-                  ["all", "All"],
-                  ["active", "Active"],
-                  ["inactive", "Inactive"],
-                  ["unassigned", "Unassigned"],
+                  ["all", t("All")],
+                  ["active", t("Active")],
+                  ["inactive", t("Inactive")],
+                  ["unassigned", t("Unassigned")],
                 ] as const
               ).map(([value, label]) => (
                 <Button
@@ -341,10 +352,10 @@ export function BeaconManagement() {
 
           <div className="flex-1">
             <p className="font-medium">
-              Unable to load Beacon management data.
+              {t("Unable to load Beacon management data.")}{" "}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Please check your connection and try again.
+              {t("Please check your connection and try again.")}{" "}
             </p>
           </div>
 
@@ -357,7 +368,7 @@ export function BeaconManagement() {
               void artifactsQuery.refetch()
             }}
           >
-            Retry
+            {t("Retry")}{" "}
           </Button>
         </div>
       )}
@@ -366,10 +377,10 @@ export function BeaconManagement() {
       {!hasError && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Beacon List</h2>
+            <h2 className="text-lg font-semibold">{t("Beacon List")}</h2>
 
             <span className="text-sm text-muted-foreground">
-              {filteredBeacons.length} result
+              {filteredBeacons.length} {t("result")}{" "}
               {filteredBeacons.length === 1 ? "" : "s"}
             </span>
           </div>
@@ -400,13 +411,15 @@ export function BeaconManagement() {
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>
-              {editingBeacon ? "Edit Beacon" : "Add Beacon"}
+              {editingBeacon ? t("Edit Beacon") : t("Add Beacon")}
             </DialogTitle>
 
             <DialogDescription>
               {editingBeacon
-                ? "Update Beacon information and Artifact assignment."
-                : "Register a new BLE Beacon and optionally assign an Artifact."}
+                ? t("Update Beacon information and Artifact assignment.")
+                : t(
+                    "Register a new BLE Beacon and optionally assign an Artifact.",
+                  )}
             </DialogDescription>
           </DialogHeader>
 

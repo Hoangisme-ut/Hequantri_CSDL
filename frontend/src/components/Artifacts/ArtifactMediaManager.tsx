@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Plus, X } from "lucide-react"
 import { useState } from "react"
@@ -56,7 +57,7 @@ export default function ArtifactMediaManager({
       setEditingMedia(null)
       setFeedback({
         type: "success",
-        message: "Media added successfully.",
+        message: t("Media added successfully."),
       })
     },
 
@@ -64,7 +65,7 @@ export default function ArtifactMediaManager({
       setFeedback({
         type: "error",
         message:
-          error instanceof Error ? error.message : "Failed to add media.",
+          error instanceof Error ? error.message : t("Failed to add media."),
       })
     },
   })
@@ -80,7 +81,7 @@ export default function ArtifactMediaManager({
       setEditingMedia(null)
       setFeedback({
         type: "success",
-        message: "Media updated successfully.",
+        message: t("Media updated successfully."),
       })
     },
 
@@ -88,7 +89,7 @@ export default function ArtifactMediaManager({
       setFeedback({
         type: "error",
         message:
-          error instanceof Error ? error.message : "Failed to update media.",
+          error instanceof Error ? error.message : t("Failed to update media."),
       })
     },
   })
@@ -101,7 +102,7 @@ export default function ArtifactMediaManager({
       await refreshMedia()
       setFeedback({
         type: "success",
-        message: "Media deleted successfully.",
+        message: t("Media deleted successfully."),
       })
     },
 
@@ -109,7 +110,7 @@ export default function ArtifactMediaManager({
       setFeedback({
         type: "error",
         message:
-          error instanceof Error ? error.message : "Failed to delete media.",
+          error instanceof Error ? error.message : t("Failed to delete media."),
       })
     },
   })
@@ -150,7 +151,10 @@ export default function ArtifactMediaManager({
 
   const handleDelete = (media: MediaPublic) => {
     const confirmed = window.confirm(
-      `Are you sure you want to delete "${media.caption || media.media_type || "this media"}"?`,
+      t(
+        'Are you sure you want to delete "{0}"?',
+        media.caption || media.media_type || "this media",
+      ),
     )
 
     if (!confirmed) return
@@ -162,13 +166,13 @@ export default function ArtifactMediaManager({
   const mediaError = mediaQuery.error
     ? mediaQuery.error instanceof Error
       ? mediaQuery.error.message
-      : "Failed to load media."
+      : t("Failed to load media.")
     : null
 
   const languageError = languagesQuery.error
     ? languagesQuery.error instanceof Error
       ? languagesQuery.error.message
-      : "Failed to load languages."
+      : t("Failed to load languages.")
     : null
 
   return (
@@ -176,9 +180,11 @@ export default function ArtifactMediaManager({
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-lg font-semibold">Media Management</h3>
+          <h3 className="text-lg font-semibold">{t("Media Management")}</h3>
           <p className="text-sm text-muted-foreground">
-            Manage images, videos, and audio associated with this artifact.
+            {t(
+              "Manage images, videos, and audio associated with this artifact.",
+            )}{" "}
           </p>
         </div>
 
@@ -189,7 +195,7 @@ export default function ArtifactMediaManager({
             className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
           >
             <Plus className="size-4" />
-            Add Media
+            {t("Add Media")}{" "}
           </button>
         )}
       </div>
@@ -208,7 +214,7 @@ export default function ArtifactMediaManager({
 
           <button
             type="button"
-            aria-label="Dismiss message"
+            aria-label={t("Dismiss message")}
             onClick={() => setFeedback(null)}
           >
             <X className="size-4" />
@@ -221,14 +227,14 @@ export default function ArtifactMediaManager({
         <div className="rounded-lg border p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-2">
             <h4 className="font-semibold">
-              {editingMedia ? "Edit Media" : "Add New Media"}
+              {editingMedia ? t("Edit Media") : t("Add New Media")}
             </h4>
 
             <button
               type="button"
               onClick={handleCancel}
               disabled={isSubmitting}
-              aria-label="Close form"
+              aria-label={t("Close form")}
               className="rounded-md p-1 hover:bg-muted disabled:opacity-50"
             >
               <X className="size-5" />
@@ -237,7 +243,7 @@ export default function ArtifactMediaManager({
 
           {languagesQuery.isLoading ? (
             <p className="text-sm text-muted-foreground">
-              Loading languages...
+              {t("Loading languages...")}{" "}
             </p>
           ) : languageError ? (
             <div className="space-y-2">
@@ -248,7 +254,7 @@ export default function ArtifactMediaManager({
                 onClick={() => languagesQuery.refetch()}
                 className="text-sm font-medium text-primary hover:underline"
               >
-                Retry
+                {t("Retry")}{" "}
               </button>
             </div>
           ) : (
@@ -267,7 +273,7 @@ export default function ArtifactMediaManager({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h4 className="font-medium">
-            Media Files
+            {t("Media Files")}{" "}
             {mediaQuery.data && (
               <span className="ml-2 text-sm font-normal text-muted-foreground">
                 ({mediaQuery.data.length})

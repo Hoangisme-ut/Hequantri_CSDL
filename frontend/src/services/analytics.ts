@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import axios from "axios"
 import type {
   analyticsOverviewData,
@@ -55,7 +56,7 @@ async function downloadAnalyticsReport(
   const token = localStorage.getItem("access_token")
 
   if (!token) {
-    throw new Error("Please sign in as an administrator.")
+    throw new Error(t("Please sign in as an administrator."))
   }
 
   try {
@@ -88,7 +89,7 @@ async function downloadAnalyticsReport(
 
     URL.revokeObjectURL(url)
   } catch (error) {
-    throw toApiError(error, "Analytics export")
+    throw toApiError(error, t("Analytics export"))
   }
 }
 
@@ -97,7 +98,7 @@ export const analyticsService = {
   async overview(filters: AnalyticsOverviewFilters = {}) {
     return unwrapApi(
       AnalyticsService.overview({ query: filters }),
-      "Analytics overview",
+      t("Analytics overview"),
     )
   },
 
@@ -105,7 +106,7 @@ export const analyticsService = {
   async visits(filters: AnalyticsVisitsFilters = {}) {
     return unwrapApi(
       AnalyticsService.visits({ query: filters }),
-      "Analytics visits",
+      t("Analytics visits"),
     )
   },
 
@@ -113,7 +114,7 @@ export const analyticsService = {
   async topArtifacts(filters: AnalyticsTopArtifactsFilters = {}) {
     return unwrapApi(
       AnalyticsService.topArtifacts({ query: filters }),
-      "Top artifacts",
+      t("Top artifacts"),
     )
   },
 
@@ -121,7 +122,7 @@ export const analyticsService = {
   async sites(filters: AnalyticsSitesFilters = {}) {
     return unwrapApi(
       AnalyticsService.sites({ query: filters }),
-      "Site analytics",
+      t("Site analytics"),
     )
   },
 
@@ -129,7 +130,7 @@ export const analyticsService = {
   async summary(filters: DashboardSummaryFilters = {}) {
     return unwrapApi(
       DashboardService.readSummary({ query: filters }),
-      "Dashboard summary",
+      t("Dashboard summary"),
     )
   },
 
@@ -137,7 +138,7 @@ export const analyticsService = {
   async visitsByDay(filters: DashboardVisitsByDayFilters = {}) {
     return unwrapApi(
       DashboardService.readVisitsByDay({ query: filters }),
-      "Visits by day",
+      t("Visits by day"),
     )
   },
 
@@ -145,7 +146,7 @@ export const analyticsService = {
   async dashboardTopArtifacts(filters: DashboardTopArtifactsFilters = {}) {
     return unwrapApi(
       DashboardService.readTopArtifacts({ query: filters }),
-      "Dashboard top artifacts",
+      t("Dashboard top artifacts"),
     )
   },
 
@@ -153,7 +154,7 @@ export const analyticsService = {
   async visitsByLanguage(filters: DashboardVisitsByLanguageFilters = {}) {
     return unwrapApi(
       DashboardService.readVisitsByLanguage({ query: filters }),
-      "Visits by language",
+      t("Visits by language"),
     )
   },
 

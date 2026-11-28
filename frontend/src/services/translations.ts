@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import {
   ArtifactsService,
   type ArtifactTranslationBase,
@@ -22,7 +23,7 @@ export const translationsService = {
   async list(artifactId: string): Promise<ArtifactTranslationPublic[]> {
     return unwrapApi(
       ArtifactsService.readTranslations({ path: { artifact_id: artifactId } }),
-      "Translation",
+      t("Translation"),
     )
   },
 
@@ -36,7 +37,7 @@ export const translationsService = {
         path: { artifact_id: artifactId, language_id: languageId },
         body: input,
       }),
-      "Translation",
+      t("Translation"),
     )
   },
 
@@ -45,14 +46,14 @@ export const translationsService = {
       ArtifactsService.deleteTranslation({
         path: { artifact_id: artifactId, language_id: languageId },
       }),
-      "Translation",
+      t("Translation"),
     )
   },
 
   async languages(): Promise<LanguagePublic[]> {
     const response = await unwrapApi(
       LanguagesService.readLanguages(),
-      "Language",
+      t("Language"),
     )
     return response.data
   },

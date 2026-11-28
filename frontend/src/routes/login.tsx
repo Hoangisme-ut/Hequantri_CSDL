@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   createFileRoute,
@@ -23,11 +24,11 @@ import { PasswordInput } from "@/components/ui/password-input"
 import useAuth, { isLoggedIn } from "@/hooks/useAuth"
 
 const formSchema = z.object({
-  username: z.email({ message: "Invalid email address" }),
+  username: z.email({ message: t("Invalid email address") }),
   password: z
     .string()
-    .min(1, { message: "Password is required" })
-    .min(8, { message: "Password must be at least 8 characters" }),
+    .min(1, { message: t("Password is required") })
+    .min(8, { message: t("Password must be at least 8 characters") }),
 }) satisfies z.ZodType<AccessToken>
 
 type FormData = z.infer<typeof formSchema>
@@ -44,7 +45,7 @@ export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
       {
-        title: "Sign In - Smart Heritage",
+        title: t("Sign In - Smart Heritage"),
       },
     ],
   }),
@@ -75,9 +76,11 @@ function Login() {
           className="flex flex-col gap-6 p-7 sm:p-9"
         >
           <div className="flex flex-col gap-2 border-b pb-6">
-            <h1 className="text-2xl font-bold">Sign in to your account</h1>
+            <h1 className="text-2xl font-bold">
+              {t("Sign in to your account")}
+            </h1>
             <p className="text-sm text-muted-foreground">
-              Administrator access only · Smart Heritage Console
+              {t("Administrator access only · Smart Heritage Console")}{" "}
             </p>
           </div>
 
@@ -91,7 +94,7 @@ function Login() {
                   <FormControl>
                     <Input
                       data-testid="email-input"
-                      placeholder="Enter your email address"
+                      placeholder={t("Enter your email address")}
                       type="email"
                       {...field}
                     />
@@ -107,18 +110,18 @@ function Login() {
               render={({ field }) => (
                 <FormItem>
                   <div className="flex items-center">
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel>{t("Password")}</FormLabel>
                     <RouterLink
                       to="/recover-password"
                       className="ml-auto text-sm underline-offset-4 hover:underline"
                     >
-                      Forgot your password?
+                      {t("Forgot your password?")}{" "}
                     </RouterLink>
                   </div>
                   <FormControl>
                     <PasswordInput
                       data-testid="password-input"
-                      placeholder="Enter your password"
+                      placeholder={t("Enter your password")}
                       {...field}
                     />
                   </FormControl>
@@ -128,21 +131,21 @@ function Login() {
             />
 
             <LoadingButton type="submit" loading={loginMutation.isPending}>
-              Sign In
+              {t("Sign In")}{" "}
             </LoadingButton>
           </div>
 
           <div className="space-y-3 text-center text-sm">
             <p className="text-muted-foreground">
-              Need access? Contact your system administrator.
+              {t("Need access? Contact your system administrator.")}{" "}
             </p>
             <p className="text-xs text-muted-foreground">
-              Account registration:{" "}
+              {t("Account registration:")}{" "}
               <RouterLink
                 to="/signup"
                 className="text-primary underline underline-offset-4"
               >
-                Sign up
+                {t("Sign up")}{" "}
               </RouterLink>
             </p>
           </div>

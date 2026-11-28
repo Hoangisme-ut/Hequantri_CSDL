@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import axios, { AxiosError } from "axios"
 import type { Site } from "@/services/sites"
 
@@ -30,7 +31,7 @@ const api = axios.create({ baseURL: import.meta.env.VITE_API_URL ?? "" })
 function headers() {
   const token = localStorage.getItem("access_token")
   if (!token)
-    throw new Error("Sign in as an administrator to manage translations.")
+    throw new Error(t("Sign in as an administrator to manage translations."))
   return { Authorization: `Bearer ${token}` }
 }
 
@@ -38,21 +39,26 @@ function toTranslationError(error: unknown): Error {
   if (!(error instanceof AxiosError)) {
     return error instanceof Error
       ? error
-      : new Error("Site translation request failed.")
+      : new Error(t("Site translation request failed."))
   }
   if (error.response?.status === 401) {
     localStorage.removeItem("access_token")
     window.location.assign("/login")
-    return new Error("Your session has expired. Please sign in again.")
+    return new Error(t("Your session has expired. Please sign in again."))
   }
   if (error.response?.status === 403)
-    return new Error("You do not have permission to manage Site translations.")
+    return new Error(
+      t("You do not have permission to manage Site translations."),
+    )
   const detail = (error.response?.data as { detail?: unknown } | undefined)
     ?.detail
   return new Error(
     typeof detail === "string"
       ? detail
-      : `Site translation request failed (${error.response?.status ?? "network"}).`,
+      : t(
+          "Site translation request failed ({0}).",
+          error.response?.status ?? "network",
+        ),
   )
 }
 

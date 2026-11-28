@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowLeft, MapPin, Save } from "lucide-react"
@@ -15,7 +16,7 @@ import { type SiteInput, sitesService } from "@/services/sites"
 
 export const Route = createFileRoute("/_layout/sites/$siteId")({
   component: EditSite,
-  head: () => ({ meta: [{ title: "Site Details - Smart Heritage" }] }),
+  head: () => ({ meta: [{ title: t("Site Details - Smart Heritage") }] }),
 })
 
 function EditSite() {
@@ -41,7 +42,7 @@ function EditSite() {
   }, [query.data])
   const mutation = useMutation({
     mutationFn: () => {
-      if (!draft) throw new Error("Site details are not ready to save.")
+      if (!draft) throw new Error(t("Site details are not ready to save."))
       return sitesService.update(siteId, {
         ...draft,
         name: draft.name.trim(),
@@ -51,10 +52,10 @@ function EditSite() {
     onSuccess: async (site) => {
       await queryClient.invalidateQueries({ queryKey: ["sites"] })
       queryClient.setQueryData(["sites", siteId], site)
-      toast.success("Site updated")
+      toast.success(t("Site updated"))
     },
     onError: (error) =>
-      toast.error(error.message || "Could not save this site"),
+      toast.error(error.message || t("Could not save this site")),
   })
   if (query.isLoading)
     return (
@@ -66,7 +67,7 @@ function EditSite() {
   if (query.isError)
     return (
       <ErrorState
-        title="Could not load this site"
+        title={t("Could not load this site")}
         description={query.error.message}
         onRetry={() => void query.refetch()}
       />
@@ -89,23 +90,23 @@ function EditSite() {
           </span>
           <div>
             <h2 className="font-semibold">{query.data.name}</h2>
-            <p className="text-xs text-muted-foreground">Site details</p>
+            <p className="text-xs text-muted-foreground">{t("Site details")}</p>
           </div>
         </div>
         <Badge variant={draft.is_active ? "default" : "secondary"}>
-          {draft.is_active ? "Active" : "Inactive"}
+          {draft.is_active ? t("Active") : t("Inactive")}
         </Badge>
       </div>
       <Card className="gap-0 border-border/70 bg-card shadow-sm">
         <CardHeader className="border-b border-border/70 px-5 py-3">
-          <CardTitle className="text-sm">Site information</CardTitle>
+          <CardTitle className="text-sm">{t("Site information")}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 p-5">
           <label
             htmlFor="site-name"
             className="grid gap-1.5 text-sm font-medium"
           >
-            Site name{" "}
+            {t("Site name")}{" "}
             <Input
               id="site-name"
               required
@@ -118,7 +119,7 @@ function EditSite() {
             htmlFor="site-address"
             className="grid gap-1.5 text-sm font-medium"
           >
-            Address{" "}
+            {t("Address")}{" "}
             <Input
               id="site-address"
               maxLength={500}
@@ -130,7 +131,7 @@ function EditSite() {
             htmlFor="site-description"
             className="grid gap-1.5 text-sm font-medium"
           >
-            Description{" "}
+            {t("Description")}{" "}
             <textarea
               id="site-description"
               maxLength={2000}
@@ -145,7 +146,7 @@ function EditSite() {
               htmlFor="site-latitude"
               className="grid gap-1.5 text-sm font-medium"
             >
-              Latitude{" "}
+              {t("Latitude")}{" "}
               <Input
                 id="site-latitude"
                 type="number"
@@ -167,7 +168,7 @@ function EditSite() {
               htmlFor="site-longitude"
               className="grid gap-1.5 text-sm font-medium"
             >
-              Longitude{" "}
+              {t("Longitude")}{" "}
               <Input
                 id="site-longitude"
                 type="number"
@@ -196,7 +197,7 @@ function EditSite() {
               checked={draft.is_active}
               onChange={(event) => update("is_active", event.target.checked)}
             />{" "}
-            Active site
+            {t("Active site")}{" "}
           </label>
           {mutation.isError && (
             <p role="alert" className="text-sm text-destructive">
@@ -213,11 +214,11 @@ function EditSite() {
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="outline" asChild>
               <Link to="/sites">
-                <ArrowLeft /> Back to sites
+                <ArrowLeft /> {t("Back to sites")}{" "}
               </Link>
             </Button>
             <Button disabled={mutation.isPending} onClick={save}>
-              <Save /> {mutation.isPending ? "Saving…" : "Save changes"}
+              <Save /> {mutation.isPending ? t("Saving…") : t("Save changes")}
             </Button>
           </div>
         </CardContent>

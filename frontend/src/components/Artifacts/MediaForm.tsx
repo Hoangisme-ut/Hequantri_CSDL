@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { type FormEvent, useEffect, useState } from "react"
 import type { LanguagePublic, MediaCreate, MediaPublic } from "@/client"
 
@@ -66,7 +67,7 @@ export default function MediaForm({
 
   const validateForm = (): boolean => {
     if (!formData.url.trim()) {
-      setError("Please enter a media URL.")
+      setError(t("Please enter a media URL."))
       return false
     }
 
@@ -74,21 +75,21 @@ export default function MediaForm({
       const parsedUrl = new URL(formData.url.trim())
 
       if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
-        setError("The URL must use HTTP or HTTPS.")
+        setError(t("The URL must use HTTP or HTTPS."))
         return false
       }
     } catch {
-      setError("Invalid URL. Please check the URL and try again.")
+      setError(t("Invalid URL. Please check the URL and try again."))
       return false
     }
 
     if (formData.url.trim().length > 500) {
-      setError("The URL must not exceed 500 characters.")
+      setError(t("The URL must not exceed 500 characters."))
       return false
     }
 
     if (!Number.isInteger(formData.sort_order) || formData.sort_order < 0) {
-      setError("Sort order must be a non-negative integer.")
+      setError(t("Sort order must be a non-negative integer."))
       return false
     }
 
@@ -125,7 +126,7 @@ export default function MediaForm({
       {/* Media Type */}
       <div className="space-y-2">
         <label htmlFor="media_type" className="block text-sm font-medium">
-          Media Type
+          {t("Media Type")}{" "}
         </label>
 
         <select
@@ -135,16 +136,16 @@ export default function MediaForm({
           disabled={isSubmitting}
           className="w-full rounded-md border px-3 py-2 text-sm"
         >
-          <option value="image">Image</option>
-          <option value="video">Video</option>
-          <option value="audio">Audio</option>
+          <option value="image">{t("Image")}</option>
+          <option value="video">{t("Video")}</option>
+          <option value="audio">{t("Audio")}</option>
         </select>
       </div>
 
       {/* URL */}
       <div className="space-y-2">
         <label htmlFor="media_url" className="block text-sm font-medium">
-          Media URL <span className="text-red-500">*</span>
+          {t("Media URL")} <span className="text-red-500">*</span>
         </label>
 
         <input
@@ -160,21 +161,23 @@ export default function MediaForm({
         />
 
         <p className="text-xs text-muted-foreground">
-          Enter an HTTP or HTTPS URL pointing to an image, video, or audio file.
+          {t(
+            "Enter an HTTP or HTTPS URL pointing to an image, video, or audio file.",
+          )}{" "}
         </p>
       </div>
 
       {/* Caption */}
       <div className="space-y-2">
         <label htmlFor="media_caption" className="block text-sm font-medium">
-          Caption
+          {t("Caption")}{" "}
         </label>
 
         <textarea
           id="media_caption"
           value={formData.caption}
           onChange={(event) => handleChange("caption", event.target.value)}
-          placeholder="Enter a description for this media..."
+          placeholder={t("Enter a description for this media...")}
           rows={3}
           disabled={isSubmitting}
           className="w-full resize-y rounded-md border px-3 py-2 text-sm"
@@ -184,7 +187,7 @@ export default function MediaForm({
       {/* Language */}
       <div className="space-y-2">
         <label htmlFor="language_id" className="block text-sm font-medium">
-          Language
+          {t("Language")}{" "}
         </label>
 
         <select
@@ -194,7 +197,7 @@ export default function MediaForm({
           disabled={isSubmitting}
           className="w-full rounded-md border px-3 py-2 text-sm"
         >
-          <option value="">Shared (All Languages)</option>
+          <option value="">{t("Shared (All Languages)")}</option>
 
           {activeLanguages.map((language) => (
             <option key={language.id} value={language.id}>
@@ -204,14 +207,14 @@ export default function MediaForm({
         </select>
 
         <p className="text-xs text-muted-foreground">
-          Select Shared if this media is available in all languages.
+          {t("Select Shared if this media is available in all languages.")}{" "}
         </p>
       </div>
 
       {/* Sort Order */}
       <div className="space-y-2">
         <label htmlFor="sort_order" className="block text-sm font-medium">
-          Sort Order
+          {t("Sort Order")}{" "}
         </label>
 
         <input
@@ -250,7 +253,7 @@ export default function MediaForm({
             disabled={isSubmitting}
             className="rounded-md border px-4 py-2 text-sm hover:bg-muted disabled:opacity-50"
           >
-            Cancel
+            {t("Cancel")}{" "}
           </button>
         )}
 
@@ -260,10 +263,10 @@ export default function MediaForm({
           className="rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting
-            ? "Saving..."
+            ? t("Saving...")
             : initialData
-              ? "Update Media"
-              : "Add Media"}
+              ? t("Update Media")
+              : t("Add Media")}
         </button>
       </div>
     </form>

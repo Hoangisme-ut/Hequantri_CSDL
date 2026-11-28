@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Languages } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -88,7 +89,7 @@ export function SiteTranslationDialog({
     mutationFn: () => {
       if (!english || !site || !values.name.trim())
         throw new Error(
-          "An English language and translation name are required.",
+          t("An English language and translation name are required."),
         )
       return siteTranslationsService.save(site.id, english.id, {
         name: values.name.trim(),
@@ -98,7 +99,7 @@ export function SiteTranslationDialog({
     },
     onSuccess: async () => {
       setEnglishDraft(null)
-      await afterSave("English translation saved and confirmed.")
+      await afterSave(t("English translation saved and confirmed."))
     },
     onError: (error) => toast.error(error.message),
   })
@@ -106,13 +107,13 @@ export function SiteTranslationDialog({
   const deleteMutation = useMutation({
     mutationFn: () => {
       if (!site || !english)
-        throw new Error("English translation is unavailable.")
+        throw new Error(t("English translation is unavailable."))
       return siteTranslationsService.remove(site.id, english.id)
     },
     onSuccess: async () => {
       setEnglishDraft(null)
       await afterSave(
-        "English translation deleted. Vietnamese fallback is active.",
+        t("English translation deleted. Vietnamese fallback is active."),
       )
     },
     onError: (error) => toast.error(error.message),
@@ -144,11 +145,14 @@ export function SiteTranslationDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 pr-6">
             <Languages className="size-4 shrink-0" />
-            <span className="truncate">Site translation · {site?.name}</span>
+            <span className="truncate">
+              {t("Site translation ·")} {site?.name}
+            </span>
           </DialogTitle>
           <DialogDescription>
-            Review the source language or edit and confirm the English
-            translation.
+            {t(
+              "Review the source language or edit and confirm the English translation.",
+            )}{" "}
           </DialogDescription>
         </DialogHeader>
 
@@ -156,14 +160,16 @@ export function SiteTranslationDialog({
           <Skeleton className="h-10 w-full" />
         ) : languagesQuery.isError ? (
           <ErrorState
-            title="Could not load languages"
+            title={t("Could not load languages")}
             description={languagesQuery.error.message}
             onRetry={() => void languagesQuery.refetch()}
           />
         ) : !languageDataReady ? (
           <ErrorState
-            title="Required languages are unavailable"
-            description="Vietnamese and English must both be active to manage Site translations."
+            title={t("Required languages are unavailable")}
+            description={t(
+              "Vietnamese and English must both be active to manage Site translations.",
+            )}
             onRetry={() => void languagesQuery.refetch()}
           />
         ) : translationsQuery.isLoading ? (
@@ -174,7 +180,7 @@ export function SiteTranslationDialog({
           </div>
         ) : translationsQuery.isError ? (
           <ErrorState
-            title="Could not load Site translations"
+            title={t("Could not load Site translations")}
             description={translationsQuery.error.message}
             onRetry={retry}
           />
@@ -183,11 +189,11 @@ export function SiteTranslationDialog({
             <div
               className="flex flex-wrap gap-2"
               role="tablist"
-              aria-label="Site translation language"
+              aria-label={t("Site translation language")}
             >
               {(
                 [
-                  ["en", "English"],
+                  ["en", t("English")],
                   ["vi", "Tiếng Việt"],
                 ] as const
               ).map(([code, label]) => (
@@ -211,13 +217,23 @@ export function SiteTranslationDialog({
             >
               {isEnglish
                 ? saved?.is_stale
-                  ? "The Vietnamese source has changed. Update and save this translation to confirm the current version."
+                  ? t(
+                      "The Vietnamese source has changed. Update and save this translation to confirm the current version.",
+                    )
                   : saved?.is_confirmed
-                    ? "English translation is confirmed. Saving will update it."
+                    ? t(
+                        "English translation is confirmed. Saving will update it.",
+                      )
                     : saved
-                      ? "This English translation is unconfirmed. Review and save it to confirm."
-                      : "No English translation exists yet. Public pages will use Vietnamese until a translation is confirmed."
-                : "Vietnamese is the original Site content. It is shown here as read-only and is not changed by editing English."}
+                      ? t(
+                          "This English translation is unconfirmed. Review and save it to confirm.",
+                        )
+                      : t(
+                          "No English translation exists yet. Public pages will use Vietnamese until a translation is confirmed.",
+                        )
+                : t(
+                    "Vietnamese is the original Site content. It is shown here as read-only and is not changed by editing English.",
+                  )}
             </p>
 
             <div className="grid gap-4" role="tabpanel">
@@ -225,7 +241,7 @@ export function SiteTranslationDialog({
                 htmlFor="site-translation-name"
                 className="grid gap-1.5 text-sm font-medium"
               >
-                Site Name
+                {t("Site Name")}{" "}
                 <Input
                   id="site-translation-name"
                   required={isEnglish}
@@ -239,7 +255,7 @@ export function SiteTranslationDialog({
                 htmlFor="site-translation-description"
                 className="grid gap-1.5 text-sm font-medium"
               >
-                Description
+                {t("Description")}{" "}
                 <textarea
                   id="site-translation-description"
                   maxLength={2000}
@@ -256,7 +272,7 @@ export function SiteTranslationDialog({
                 htmlFor="site-translation-address"
                 className="grid gap-1.5 text-sm font-medium"
               >
-                Address
+                {t("Address")}{" "}
                 <Input
                   id="site-translation-address"
                   maxLength={500}
@@ -284,14 +300,18 @@ export function SiteTranslationDialog({
               onClick={() => {
                 if (
                   window.confirm(
-                    "Delete the English Site translation? Public pages will fall back to Vietnamese.",
+                    t(
+                      "Delete the English Site translation? Public pages will fall back to Vietnamese.",
+                    ),
                   )
                 ) {
                   deleteMutation.mutate()
                 }
               }}
             >
-              {deleteMutation.isPending ? "Deleting…" : "Delete translation"}
+              {deleteMutation.isPending
+                ? t("Deleting…")
+                : t("Delete translation")}
             </Button>
           )}
           <Button
@@ -300,7 +320,7 @@ export function SiteTranslationDialog({
             className="w-full sm:w-auto"
             onClick={() => onOpenChange(false)}
           >
-            Close
+            {t("Close")}{" "}
           </Button>
           {canManage && isEnglish && (
             <Button
@@ -309,7 +329,7 @@ export function SiteTranslationDialog({
               disabled={!english || !values.name.trim() || isPending}
               onClick={() => saveMutation.mutate()}
             >
-              {saveMutation.isPending ? "Saving…" : "Save translation"}
+              {saveMutation.isPending ? t("Saving…") : t("Save translation")}
             </Button>
           )}
         </DialogFooter>

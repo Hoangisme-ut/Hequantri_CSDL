@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation } from "@tanstack/react-query"
 import { createFileRoute, Link as RouterLink } from "@tanstack/react-router"
@@ -37,14 +38,14 @@ const formSchema = z
   .object({
     new_password: z
       .string()
-      .min(1, { message: "Please enter a new password." })
-      .min(8, { message: "Password must be at least 8 characters." }),
+      .min(1, { message: t("Please enter a new password.") })
+      .min(8, { message: t("Password must be at least 8 characters.") }),
     confirm_password: z
       .string()
-      .min(1, { message: "Please confirm your new password." }),
+      .min(1, { message: t("Please confirm your new password.") }),
   })
   .refine((data) => data.new_password === data.confirm_password, {
-    message: "Passwords do not match.",
+    message: t("Passwords do not match."),
     path: ["confirm_password"],
   })
 
@@ -54,7 +55,7 @@ export const Route = createFileRoute("/reset-password")({
   component: ResetPassword,
   validateSearch: searchSchema,
   head: () => ({
-    meta: [{ title: "Reset Password | Smart Heritage Admin" }],
+    meta: [{ title: t("Reset Password | Smart Heritage Admin") }],
   }),
 })
 
@@ -124,10 +125,10 @@ function ResetPassword() {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col items-center gap-2 text-center">
             <h1 className="text-2xl font-bold" id="reset-title">
-              Reset password
+              {t("Reset password")}{" "}
             </h1>
             <p className="text-sm text-muted-foreground">
-              Create a new password for your administrator account.
+              {t("Create a new password for your administrator account.")}{" "}
             </p>
           </div>
 
@@ -137,7 +138,7 @@ function ResetPassword() {
               className="border-red-200 bg-red-50 text-red-800"
             >
               <CircleAlert aria-hidden="true" />
-              <AlertTitle>Unable to update password</AlertTitle>
+              <AlertTitle>{t("Unable to update password")}</AlertTitle>
               <AlertDescription className="text-red-800">
                 {submitError}
               </AlertDescription>
@@ -155,18 +156,18 @@ function ResetPassword() {
                 name="new_password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>New password</FormLabel>
+                    <FormLabel>{t("New password")}</FormLabel>
                     <FormControl>
                       <ResetPasswordInput
                         data-testid="new-password-input"
                         autoComplete="new-password"
-                        placeholder="Enter new password"
+                        placeholder={t("Enter new password")}
                         disabled={mutation.isPending}
                         {...field}
                       />
                     </FormControl>
                     <p className="text-xs text-muted-foreground">
-                      Minimum 8 characters.
+                      {t("Minimum 8 characters.")}{" "}
                     </p>
                     <PasswordStrength
                       strength={strength}
@@ -182,12 +183,12 @@ function ResetPassword() {
                 name="confirm_password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Confirm new password</FormLabel>
+                    <FormLabel>{t("Confirm new password")}</FormLabel>
                     <FormControl>
                       <ResetPasswordInput
                         data-testid="confirm-password-input"
                         autoComplete="new-password"
-                        placeholder="Re-enter new password"
+                        placeholder={t("Re-enter new password")}
                         disabled={mutation.isPending}
                         {...field}
                       />
@@ -204,7 +205,7 @@ function ResetPassword() {
                 aria-busy={mutation.isPending}
                 className="mt-1 w-full"
               >
-                Update password
+                {t("Update password")}{" "}
               </LoadingButton>
             </form>
           </Form>
@@ -215,8 +216,9 @@ function ResetPassword() {
               className="mt-0.5 size-4 shrink-0"
             />
             <p>
-              This link can only be used once. If the link has expired, request
-              a new password recovery email.
+              {t(
+                "This link can only be used once. If the link has expired, request a new password recovery email.",
+              )}{" "}
             </p>
           </div>
         </div>
@@ -233,7 +235,7 @@ function getPasswordStrength(value: string) {
     /[^a-zA-Z0-9]/.test(value),
   ]
   const score = checks.filter(Boolean).length
-  const label = ["None", "Weak", "Fair", "Good", "Strong"][score]
+  const label = [t("None"), t("Weak"), t("Fair"), t("Good"), t("Strong")][score]
   const color = [
     "bg-slate-200",
     "bg-rose-500",
@@ -256,7 +258,7 @@ function PasswordStrength({
     <div className="space-y-2" data-testid="password-strength">
       <div
         role="progressbar"
-        aria-label="Password strength"
+        aria-label={t("Password strength")}
         aria-valuemin={0}
         aria-valuemax={4}
         aria-valuenow={strength.score}
@@ -274,7 +276,7 @@ function PasswordStrength({
         ))}
       </div>
       <p className="text-xs text-muted-foreground" aria-live="polite">
-        Password strength:{" "}
+        {t("Password strength:")}{" "}
         <span className="font-semibold text-foreground">{strength.label}</span>
       </p>
     </div>
@@ -301,7 +303,7 @@ function ResetPasswordInput({
         type="button"
         className="absolute inset-y-0 right-1 inline-flex w-9 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
         onClick={() => setVisible((current) => !current)}
-        aria-label={visible ? "Hide password" : "Show password"}
+        aria-label={visible ? t("Hide password") : t("Show password")}
         aria-pressed={visible}
         disabled={props.disabled}
       >
@@ -318,13 +320,17 @@ function ResetPasswordInput({
 function getResetErrorMessage(error: Error): string {
   if (error instanceof AxiosError) {
     if (error.response?.status === 422) {
-      return "Password does not meet requirements. Please check and try again."
+      return t(
+        "Password does not meet requirements. Please check and try again.",
+      )
     }
     if (!error.response) {
-      return "Unable to connect to the server. Please check your connection and try again."
+      return t(
+        "Unable to connect to the server. Please check your connection and try again.",
+      )
     }
   }
-  return "An error occurred while updating your password. Please try again."
+  return t("An error occurred while updating your password. Please try again.")
 }
 
 function InvalidResetLink({ expired = true }: { expired?: boolean }) {
@@ -335,28 +341,32 @@ function InvalidResetLink({ expired = true }: { expired?: boolean }) {
       </span>
       <div>
         <p className="mb-1 text-xs font-bold uppercase tracking-widest text-amber-700">
-          New link required
+          {t("New link required")}{" "}
         </p>
         <h1
           id="invalid-link-title"
           className="text-2xl font-bold tracking-tight"
         >
-          {expired ? "Link expired" : "No reset token found"}
+          {expired ? t("Link expired") : t("No reset token found")}
         </h1>
         <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
           {expired
-            ? "This password reset link is no longer valid or has already been used. Please request a new recovery email."
-            : "Please open the link from your recovery email or request a new one."}
+            ? t(
+                "This password reset link is no longer valid or has already been used. Please request a new recovery email.",
+              )
+            : t(
+                "Please open the link from your recovery email or request a new one.",
+              )}
         </p>
       </div>
       <a
         href="/recover-password"
         className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
       >
-        Request a new recovery email
+        {t("Request a new recovery email")}{" "}
       </a>
       <p className="text-xs text-muted-foreground">
-        For security, links can only be used once.
+        {t("For security, links can only be used once.")}{" "}
       </p>
     </div>
   )
@@ -373,22 +383,24 @@ function ResetSuccess() {
       </span>
       <div>
         <p className="mb-1 text-xs font-bold uppercase tracking-widest text-emerald-700">
-          Success
+          {t("Success")}{" "}
         </p>
         <h1
           id="reset-success-title"
           className="text-2xl font-bold tracking-tight"
         >
-          Password updated
+          {t("Password updated")}{" "}
         </h1>
         <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
-          Your password has been updated successfully. Sign in to continue.
+          {t(
+            "Your password has been updated successfully. Sign in to continue.",
+          )}{" "}
         </p>
       </div>
       <Button asChild className="w-full">
         <RouterLink to="/login">
           <ShieldCheck aria-hidden="true" className="size-4" />
-          Back to Sign In
+          {t("Back to Sign In")}{" "}
         </RouterLink>
       </Button>
     </section>

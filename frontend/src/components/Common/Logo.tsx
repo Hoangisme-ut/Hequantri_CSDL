@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { Link } from "@tanstack/react-router"
 import { Landmark } from "lucide-react"
 
@@ -25,7 +26,7 @@ export function Logo({
             Smart Heritage
           </span>
           <span className="block text-[10px] leading-4 text-sidebar-foreground/60">
-            Admin Console
+            {t("Admin Console")}{" "}
           </span>
         </span>
       </div>

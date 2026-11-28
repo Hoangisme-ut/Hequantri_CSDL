@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import {
   type MediaCreate,
   type MediaPublic,
@@ -24,7 +25,7 @@ export const mediaService = {
       MediaService.readMediaList({
         path: { artifact_id: artifactId },
       }),
-      "Media",
+      t("Media"),
     )
   },
 
@@ -39,7 +40,7 @@ export const mediaService = {
           media_id: mediaId,
         },
       }),
-      "Media",
+      t("Media"),
     )
   },
 
@@ -52,7 +53,7 @@ export const mediaService = {
         path: { artifact_id: artifactId },
         body: input,
       }),
-      "Media",
+      t("Media"),
     )
   },
 
@@ -72,7 +73,7 @@ export const mediaService = {
         },
         body: input,
       }),
-      "Media",
+      t("Media"),
     )
   },
 
@@ -86,7 +87,7 @@ export const mediaService = {
           media_id: mediaId,
         },
       }),
-      "Media",
+      t("Media"),
     )
   },
 }

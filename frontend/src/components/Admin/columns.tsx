@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import type { ColumnDef } from "@tanstack/react-table"
 
 import type { UserPublic } from "@/client"
@@ -14,7 +15,7 @@ export type UserTableData = UserPublic & {
 export const columns: ColumnDef<DataTableFeatures, UserTableData>[] = [
   {
     accessorKey: "full_name",
-    header: "Full Name",
+    header: t("Full Name"),
     cell: ({ row }) => {
       const fullName = row.original.full_name
       return (
@@ -26,7 +27,7 @@ export const columns: ColumnDef<DataTableFeatures, UserTableData>[] = [
           </span>
           {row.original.isCurrentUser && (
             <Badge variant="outline" className="text-xs">
-              You
+              {t("You")}{" "}
             </Badge>
           )}
         </div>
@@ -42,7 +43,7 @@ export const columns: ColumnDef<DataTableFeatures, UserTableData>[] = [
   },
   {
     accessorKey: "roleLabel",
-    header: "Role",
+    header: t("Role"),
     cell: ({ row }) => {
       const role = row.original.roleLabel
 
@@ -56,14 +57,14 @@ export const columns: ColumnDef<DataTableFeatures, UserTableData>[] = [
                 : "secondary"
           }
         >
-          {role}
+          {t(role)}
         </Badge>
       )
     },
   },
   {
     accessorKey: "is_active",
-    header: "Status",
+    header: t("Status"),
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
         <span
@@ -73,14 +74,14 @@ export const columns: ColumnDef<DataTableFeatures, UserTableData>[] = [
           )}
         />
         <span className={row.original.is_active ? "" : "text-muted-foreground"}>
-          {row.original.is_active ? "Active" : "Inactive"}
+          {row.original.is_active ? t("Active") : t("Inactive")}
         </span>
       </div>
     ),
   },
   {
     id: "actions",
-    header: () => <span className="sr-only">Actions</span>,
+    header: () => <span className="sr-only">{t("Actions")}</span>,
     cell: ({ row }) => (
       <div className="flex justify-end">
         <UserActionsMenu user={row.original} />

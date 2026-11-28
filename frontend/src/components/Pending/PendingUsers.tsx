@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
@@ -12,12 +13,12 @@ const PendingUsers = () => (
   <Table>
     <TableHeader>
       <TableRow>
-        <TableHead>Full Name</TableHead>
+        <TableHead>{t("Full Name")}</TableHead>
         <TableHead>Email</TableHead>
-        <TableHead>Role</TableHead>
-        <TableHead>Status</TableHead>
+        <TableHead>{t("Role")}</TableHead>
+        <TableHead>{t("Status")}</TableHead>
         <TableHead>
-          <span className="sr-only">Actions</span>
+          <span className="sr-only">{t("Actions")}</span>
         </TableHead>
       </TableRow>
     </TableHeader>

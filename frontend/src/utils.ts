@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import { AxiosError } from "axios"
 
 function extractErrorMessage(err: Error): string {
@@ -11,7 +12,7 @@ function extractErrorMessage(err: Error): string {
     }
     return err.message
   }
-  return "Something went wrong."
+  return t("Something went wrong.")
 }
 
 export const handleError = function (this: (msg: string) => void, err: Error) {

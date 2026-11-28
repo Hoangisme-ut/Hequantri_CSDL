@@ -1,3 +1,4 @@
+import { formatLocale, t } from "@/i18n/locale"
 import { useQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { Archive, MapPin, MessageSquare, Radio } from "lucide-react"
@@ -20,7 +21,7 @@ import { unwrapApi } from "@/services/api-errors"
 export const Route = createFileRoute("/_layout/")({
   component: Dashboard,
   head: () => ({
-    meta: [{ title: "Overview - Smart Heritage" }],
+    meta: [{ title: t("Overview - Smart Heritage") }],
   }),
 })
 
@@ -47,7 +48,7 @@ async function fetchAllPages<T>(
   const firstPage = await fetchPage(0, PAGE_SIZE)
 
   if (firstPage.data.length > firstPage.count) {
-    throw new Error("Invalid API pagination response.")
+    throw new Error(t("Invalid API pagination response."))
   }
 
   const records = [...firstPage.data]
@@ -57,18 +58,20 @@ async function fetchAllPages<T>(
     const page = await fetchPage(skip, PAGE_SIZE)
 
     if (page.count !== total) {
-      throw new Error("Records changed while loading statistics. Please retry.")
+      throw new Error(
+        t("Records changed while loading statistics. Please retry."),
+      )
     }
 
     if (page.data.length === 0) {
-      throw new Error("An API page returned no records unexpectedly.")
+      throw new Error(t("An API page returned no records unexpectedly."))
     }
 
     records.push(...page.data)
   }
 
   if (records.length !== total) {
-    throw new Error("The statistics are incomplete. Please retry.")
+    throw new Error(t("The statistics are incomplete. Please retry."))
   }
 
   return { data: records, count: total }
@@ -86,7 +89,7 @@ function calculateStats<T extends StatusRecord>(
   ).length
 
   if (active + inactive !== response.count) {
-    throw new Error("Some records have an unknown activity status.")
+    throw new Error(t("Some records have an unknown activity status."))
   }
 
   return {
@@ -149,14 +152,14 @@ function StatusMetric({
         <CardContent className="p-4">
           <p className="text-sm font-semibold">{label}</p>
           <p className="mt-2 text-xs text-destructive">
-            Unable to load statistics.
+            {t("Unable to load statistics.")}{" "}
           </p>
           <button
             type="button"
             className="mt-2 text-xs font-medium underline"
             onClick={() => void query.refetch()}
           >
-            Try again
+            {t("Try again")}{" "}
           </button>
         </CardContent>
       </Card>
@@ -173,17 +176,19 @@ function StatusMetric({
         value={displayValue}
         detail={
           valueMode === "active"
-            ? "Currently active sites"
+            ? t("Currently active sites")
             : stats?.total === 0
-              ? "No records available"
-              : "Total records (including inactive)"
+              ? t("No records available")
+              : t("Total records (including inactive)")
         }
         icon={icon}
       />
       <div className="mt-1 flex flex-wrap gap-3 px-2 text-xs">
-        <span className="text-emerald-500">Active: {stats?.active ?? 0}</span>
+        <span className="text-emerald-500">
+          {t("Active:")} {stats?.active ?? 0}
+        </span>
         <span className="text-muted-foreground">
-          Inactive: {stats?.inactive ?? 0}
+          {t("Inactive:")} {stats?.inactive ?? 0}
         </span>
       </div>
     </div>
@@ -197,7 +202,7 @@ function formatDashboardDate(value?: string | null) {
 
   if (Number.isNaN(date.getTime())) return "—"
 
-  return new Intl.DateTimeFormat("vi-VN", {
+  return new Intl.DateTimeFormat(formatLocale, {
     dateStyle: "short",
     timeStyle: "short",
   }).format(date)
@@ -227,10 +232,7 @@ function Dashboard() {
   const summaryQuery = useQuery({
     queryKey: ["dashboard", "summary"],
     queryFn: () =>
-      unwrapApi(
-        DashboardService.readSummary(),
-        "Dashboard summary",
-      ),
+      unwrapApi(DashboardService.readSummary(), t("Dashboard summary")),
     retry: 1,
   })
 
@@ -241,7 +243,7 @@ function Dashboard() {
         DashboardService.readTopArtifacts({
           query: { limit: 5 },
         }),
-        "Top artifacts",
+        t("Top artifacts"),
       ),
     retry: 1,
   })
@@ -251,7 +253,7 @@ function Dashboard() {
     queryFn: () =>
       unwrapApi(
         DashboardService.readVisitsByLanguage(),
-        "Visits by language",
+        t("Visits by language"),
       ),
     retry: 1,
   })
@@ -281,39 +283,59 @@ function Dashboard() {
 
   const recentAlerts = [
     ...(sitesQuery.data?.inactive
-      ? [{
-          id: "inactive-sites",
-          title: "Inactive sites detected",
-          description: `${sitesQuery.data.inactive} sites are currently inactive.`,
-          type: "warning",
-        }]
+      ? [
+          {
+            id: "inactive-sites",
+            title: t("Inactive sites detected"),
+            description: t(
+              "{0} sites are currently inactive.",
+              sitesQuery.data.inactive,
+            ),
+            type: "warning",
+          },
+        ]
       : []),
 
     ...(artifactsQuery.data?.inactive
-      ? [{
-          id: "inactive-artifacts",
-          title: "Inactive artifacts detected",
-          description: `${artifactsQuery.data.inactive} artifacts are currently inactive.`,
-          type: "warning",
-        }]
+      ? [
+          {
+            id: "inactive-artifacts",
+            title: t("Inactive artifacts detected"),
+            description: t(
+              "{0} artifacts are currently inactive.",
+              artifactsQuery.data.inactive,
+            ),
+            type: "warning",
+          },
+        ]
       : []),
 
     ...(beaconsQuery.data?.inactive
-      ? [{
-          id: "inactive-beacons",
-          title: "Inactive beacons detected",
-          description: `${beaconsQuery.data.inactive} beacons are currently inactive.`,
-          type: "warning",
-        }]
+      ? [
+          {
+            id: "inactive-beacons",
+            title: t("Inactive beacons detected"),
+            description: t(
+              "{0} beacons are currently inactive.",
+              beaconsQuery.data.inactive,
+            ),
+            type: "warning",
+          },
+        ]
       : []),
 
     ...(pendingFeedbackQuery.data
-      ? [{
-          id: "pending-feedback",
-          title: "Feedback awaiting moderation",
-          description: `${pendingFeedbackQuery.data} feedback submissions need review.`,
-          type: "info",
-        }]
+      ? [
+          {
+            id: "pending-feedback",
+            title: t("Feedback awaiting moderation"),
+            description: t(
+              "{0} feedback submissions need review.",
+              pendingFeedbackQuery.data,
+            ),
+            type: "info",
+          },
+        ]
       : []),
   ]
 
@@ -321,50 +343,53 @@ function Dashboard() {
     <div className="flex flex-col gap-4 md:gap-5">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <p className="text-sm text-muted-foreground">
-          Welcome back
-          {user?.full_name ? `, ${user.full_name}` : ""}. Here's your
-          administration overview.
+          {t("Welcome back")} {user?.full_name ? `, ${user.full_name}` : ""}
+          {t(". Here's your administration overview.")}{" "}
         </p>
         <span className="text-xs text-muted-foreground">
-          Live values are shown only where an API is available.
+          {t("Live values are shown only where an API is available.")}{" "}
         </span>
       </div>
 
       <section
         className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
-        aria-label="Overview metrics"
+        aria-label={t("Overview metrics")}
       >
-        <StatusMetric label="Artifacts" icon={Archive} query={artifactsQuery} />
         <StatusMetric
-          label="Active Sites"
+          label={t("Artifacts")}
+          icon={Archive}
+          query={artifactsQuery}
+        />
+        <StatusMetric
+          label={t("Active Sites")}
           icon={MapPin}
           query={sitesQuery}
           valueMode="active"
         />
-        <StatusMetric label="Beacons" icon={Radio} query={beaconsQuery} />
+        <StatusMetric label={t("Beacons")} icon={Radio} query={beaconsQuery} />
         {feedbackQuery.isPending && !feedbackQuery.isError ? (
           <Skeleton className="h-28 rounded-xl" />
         ) : feedbackQuery.isError ? (
           <Card className="border-border/70 bg-card shadow-sm">
             <CardContent className="p-4">
-              <p className="text-sm font-semibold">Feedback</p>
+              <p className="text-sm font-semibold">{t("Feedback")}</p>
               <p className="mt-2 text-xs text-destructive">
-                Unable to load feedback statistics.
+                {t("Unable to load feedback statistics.")}{" "}
               </p>
               <button
                 type="button"
                 className="mt-2 text-xs font-medium underline"
                 onClick={() => void feedbackQuery.refetch()}
               >
-                Try again
+                {t("Try again")}{" "}
               </button>
             </CardContent>
           </Card>
         ) : (
           <MetricCard
-            label="Feedback"
+            label={t("Feedback")}
             value={feedbackQuery.data?.count ?? 0}
-            detail="Total feedback submissions"
+            detail={t("Total feedback submissions")}
             icon={MessageSquare}
           />
         )}
@@ -373,26 +398,32 @@ function Dashboard() {
       <section className="grid gap-4 xl:grid-cols-[1.25fr_0.75fr]">
         <Card className="gap-0 border-border/70 bg-card shadow-sm">
           <CardHeader className="border-b border-border/70 px-5 py-3">
-            <CardTitle className="text-sm">Site Overview</CardTitle>
+            <CardTitle className="text-sm">{t("Site Overview")}</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             {sitesQuery.isPending && !sitesQuery.isError ? (
               <Skeleton className="h-44" />
             ) : sitesQuery.isError ? (
               <ErrorState
-                description="The Site API could not be reached."
+                description={t("The Site API could not be reached.")}
                 onRetry={() => void sitesQuery.refetch()}
               />
             ) : sitesQuery.data?.total === 0 ? (
               <EmptyState
-                title="No sites available"
-                description="There are no Site records yet."
+                title={t("No sites available")}
+                description={t("There are no Site records yet.")}
               />
             ) : (
               <div className="space-y-2 p-5 text-sm">
-                <p>Total Sites: {sitesQuery.data?.total}</p>
-                <p>Active: {sitesQuery.data?.active}</p>
-                <p>Inactive: {sitesQuery.data?.inactive}</p>
+                <p>
+                  {t("Total Sites:")} {sitesQuery.data?.total}
+                </p>
+                <p>
+                  {t("Active:")} {sitesQuery.data?.active}
+                </p>
+                <p>
+                  {t("Inactive:")} {sitesQuery.data?.inactive}
+                </p>
               </div>
             )}
           </CardContent>
@@ -400,63 +431,74 @@ function Dashboard() {
 
         <Card className="gap-0 border-border/70 bg-card shadow-sm">
           <CardHeader className="border-b border-border/70 px-5 py-3">
-            <CardTitle className="text-sm">Beacon status</CardTitle>
+            <CardTitle className="text-sm">{t("Beacon status")}</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             {beaconsQuery.isPending && !beaconsQuery.isError ? (
               <Skeleton className="h-44" />
             ) : beaconsQuery.isError ? (
               <ErrorState
-                description="The Beacon API could not be reached."
+                description={t("The Beacon API could not be reached.")}
                 onRetry={() => void beaconsQuery.refetch()}
               />
             ) : beaconsQuery.data?.total === 0 ? (
               <EmptyState
-                title="No beacons available"
-                description="There are no Beacon records yet."
+                title={t("No beacons available")}
+                description={t("There are no Beacon records yet.")}
               />
             ) : (
               <div className="space-y-2 p-5 text-sm">
-                <p>Total Beacons: {beaconsQuery.data?.total}</p>
-                <p>Active: {beaconsQuery.data?.active}</p>
-                <p>Inactive: {beaconsQuery.data?.inactive}</p>
+                <p>
+                  {t("Total Beacons:")} {beaconsQuery.data?.total}
+                </p>
+                <p>
+                  {t("Active:")} {beaconsQuery.data?.active}
+                </p>
+                <p>
+                  {t("Inactive:")} {beaconsQuery.data?.inactive}
+                </p>
               </div>
             )}
           </CardContent>
         </Card>
       </section>
 
-      
       <section className="grid gap-4 xl:grid-cols-3">
         {/* Analytics Snapshot */}
         <Card className="gap-0 border-border/70 bg-card shadow-sm">
           <CardHeader className="border-b border-border/70 px-5 py-3">
-            <CardTitle className="text-sm">Analytics Snapshot</CardTitle>
+            <CardTitle className="text-sm">{t("Analytics Snapshot")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 p-5">
             {summaryQuery.isPending && !summaryQuery.isError ? (
               <Skeleton className="h-28" />
             ) : summaryQuery.isError ? (
               <ErrorState
-                description="The Dashboard Summary API could not be reached."
+                description={t(
+                  "The Dashboard Summary API could not be reached.",
+                )}
                 onRetry={() => void summaryQuery.refetch()}
               />
             ) : (
               <>
                 <div>
                   <p className="text-xs text-muted-foreground">
-                    Total visits
+                    {t("Total visits")}{" "}
                   </p>
                   <p className="text-2xl font-semibold tabular-nums">
-                    {summaryQuery.data?.visits.total.toLocaleString("vi-VN") ?? 0}
+                    {summaryQuery.data?.visits.total.toLocaleString(
+                      formatLocale,
+                    ) ?? 0}
                   </p>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">
-                    Unique visitors
+                    {t("Unique visitors")}{" "}
                   </p>
                   <p className="text-xl font-semibold tabular-nums">
-                    {summaryQuery.data?.visits.unique_visitors.toLocaleString("vi-VN") ?? 0}
+                    {summaryQuery.data?.visits.unique_visitors.toLocaleString(
+                      formatLocale,
+                    ) ?? 0}
                   </p>
                 </div>
               </>
@@ -464,13 +506,13 @@ function Dashboard() {
 
             <div className="border-t border-border/70 pt-3">
               <p className="mb-2 text-xs font-semibold text-muted-foreground">
-                TOP 5 ARTIFACTS
+                {t("TOP 5 ARTIFACTS")}{" "}
               </p>
               {topArtifactsQuery.isPending && !topArtifactsQuery.isError ? (
                 <Skeleton className="h-24" />
               ) : topArtifactsQuery.isError ? (
                 <ErrorState
-                  description="Unable to load top artifacts."
+                  description={t("Unable to load top artifacts.")}
                   onRetry={() => void topArtifactsQuery.refetch()}
                 />
               ) : topArtifactsQuery.data?.data.length ? (
@@ -489,49 +531,55 @@ function Dashboard() {
                         </p>
                       </div>
                       <span className="shrink-0 font-semibold tabular-nums">
-                        {artifact.visit_count.toLocaleString("vi-VN")}
+                        {artifact.visit_count.toLocaleString(formatLocale)}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
                 <p className="text-sm text-muted-foreground">
-                  No artifact views available.
+                  {t("No artifact views available.")}{" "}
                 </p>
               )}
             </div>
 
             <div className="border-t border-border/70 pt-3">
               <p className="mb-2 text-xs font-semibold text-muted-foreground">
-                VISITS BY LANGUAGE
+                {t("VISITS BY LANGUAGE")}{" "}
               </p>
               {visitsByLanguageQuery.isPending &&
               !visitsByLanguageQuery.isError ? (
                 <Skeleton className="h-16" />
               ) : visitsByLanguageQuery.isError ? (
                 <ErrorState
-                  description="Unable to load language statistics."
+                  description={t("Unable to load language statistics.")}
                   onRetry={() => void visitsByLanguageQuery.refetch()}
                 />
               ) : visitsByLanguageQuery.data?.data.length ? (
                 <div className="space-y-2">
                   {visitsByLanguageQuery.data.data.map((language, index) => (
                     <div
-                      key={language.language_id ?? language.code ?? `unknown-${index}`}
+                      key={
+                        language.language_id ??
+                        language.code ??
+                        `unknown-${index}`
+                      }
                       className="flex justify-between gap-3 text-sm"
                     >
                       <span className="truncate text-muted-foreground">
-                        {language.name || language.code || "Unknown language"}
+                        {language.name ||
+                          language.code ||
+                          t("Unknown language")}
                       </span>
                       <span className="font-medium tabular-nums">
-                        {language.count.toLocaleString("vi-VN")}
+                        {language.count.toLocaleString(formatLocale)}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
                 <p className="text-sm text-muted-foreground">
-                  No language statistics available.
+                  {t("No language statistics available.")}{" "}
                 </p>
               )}
             </div>
@@ -539,12 +587,10 @@ function Dashboard() {
         </Card>
 
         {/* Recent Alerts: giữ trạng thái chờ API */}
-        
+
         <Card className="gap-0 border-border/70 bg-card shadow-sm">
           <CardHeader className="border-b border-border/70 px-5 py-3">
-            <CardTitle className="text-sm">
-              Recent Alerts
-            </CardTitle>
+            <CardTitle className="text-sm">{t("Recent Alerts")} </CardTitle>
           </CardHeader>
 
           <CardContent className="p-5">
@@ -558,7 +604,7 @@ function Dashboard() {
               beaconsQuery.isError ||
               pendingFeedbackQuery.isError ? (
               <ErrorState
-                description="Unable to load system alerts."
+                description={t("Unable to load system alerts.")}
                 onRetry={() => {
                   void sitesQuery.refetch()
                   void artifactsQuery.refetch()
@@ -576,9 +622,7 @@ function Dashboard() {
                     <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-500" />
 
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold">
-                        {alert.title}
-                      </p>
+                      <p className="text-sm font-semibold">{alert.title}</p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         {alert.description}
                       </p>
@@ -588,25 +632,26 @@ function Dashboard() {
               </div>
             ) : (
               <EmptyState
-                title="All systems look good"
-                description="No inactive resources or pending feedback were detected."
+                title={t("All systems look good")}
+                description={t(
+                  "No inactive resources or pending feedback were detected.",
+                )}
               />
             )}
           </CardContent>
         </Card>
 
-
         {/* Recent Feedback */}
         <Card className="gap-0 border-border/70 bg-card shadow-sm">
           <CardHeader className="border-b border-border/70 px-5 py-3">
-            <CardTitle className="text-sm">Recent Feedback</CardTitle>
+            <CardTitle className="text-sm">{t("Recent Feedback")}</CardTitle>
           </CardHeader>
           <CardContent className="p-5">
             {feedbackQuery.isPending && !feedbackQuery.isError ? (
               <Skeleton className="h-36" />
             ) : feedbackQuery.isError ? (
               <ErrorState
-                description="The Feedback API could not be reached."
+                description={t("The Feedback API could not be reached.")}
                 onRetry={() => void feedbackQuery.refetch()}
               />
             ) : feedbackQuery.data?.data.length ? (
@@ -637,7 +682,7 @@ function Dashboard() {
                     </p>
 
                     <p className="line-clamp-2 text-sm text-muted-foreground">
-                      {feedback.comment || "No comment"}
+                      {feedback.comment || t("No comment")}
                     </p>
 
                     <span className="text-xs capitalize text-muted-foreground">
@@ -648,8 +693,8 @@ function Dashboard() {
               </div>
             ) : (
               <EmptyState
-                title="No feedback yet"
-                description="Visitor feedback will appear here."
+                title={t("No feedback yet")}
+                description={t("Visitor feedback will appear here.")}
               />
             )}
           </CardContent>
