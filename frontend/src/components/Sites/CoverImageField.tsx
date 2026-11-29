@@ -1,7 +1,7 @@
 import { ImageOff, ImagePlus } from "lucide-react"
 import { useState } from "react"
-
 import { Input } from "@/components/ui/input"
+import { t } from "@/i18n/locale"
 import { isValidCoverImageUrl } from "@/services/site-validation"
 
 export function CoverImageField({
@@ -22,7 +22,7 @@ export function CoverImageField({
         htmlFor="site-cover-image"
         className="grid gap-1.5 text-sm font-medium"
       >
-        Cover image URL (optional)
+        {t("Cover image URL (optional)")}{" "}
         <Input
           id="site-cover-image"
           type="text"
@@ -35,7 +35,9 @@ export function CoverImageField({
         />
       </label>
       <p id="site-cover-image-help" className="text-xs text-muted-foreground">
-        Optional. Enter a direct image URL. The image file is not uploaded.
+        {t(
+          "Optional. Enter a direct image URL. The image file is not uploaded.",
+        )}{" "}
       </p>
       <div
         className="flex min-h-28 items-center justify-center overflow-hidden rounded-lg border border-border/70 bg-muted/30"
@@ -44,7 +46,7 @@ export function CoverImageField({
         {validUrl && !loadFailed ? (
           <img
             src={imageUrl}
-            alt="Site cover preview"
+            alt={t("Site cover preview")}
             className="max-h-48 w-full object-cover"
             onError={() => setFailedUrl(imageUrl)}
           />
@@ -57,10 +59,12 @@ export function CoverImageField({
             )}
             <span>
               {loadFailed
-                ? "Image could not be loaded. The rest of the form is still available."
+                ? t(
+                    "Image could not be loaded. The rest of the form is still available.",
+                  )
                 : value.trim()
-                  ? "Enter a valid HTTP or HTTPS image URL to preview."
-                  : "Image preview will appear here."}
+                  ? t("Enter a valid HTTP or HTTPS image URL to preview.")
+                  : t("Image preview will appear here.")}
             </span>
           </div>
         )}

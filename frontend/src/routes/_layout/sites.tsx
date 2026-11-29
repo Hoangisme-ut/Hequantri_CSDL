@@ -32,12 +32,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { t } from "@/i18n/locale"
 import { filterSites, validateSiteInput } from "@/services/site-validation"
 import { type Site, type SiteInput, sitesService } from "@/services/sites"
 
 export const Route = createFileRoute("/_layout/sites")({
   component: SiteManagement,
-  head: () => ({ meta: [{ title: "Site Management - Smart Heritage" }] }),
+  head: () => ({ meta: [{ title: t("Site Management - Smart Heritage") }] }),
 })
 
 const emptySite: SiteInput = {
@@ -76,11 +77,11 @@ function SiteDialog({
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: siteKey })
-      toast.success(site ? "Site updated" : "Site added")
+      toast.success(site ? t("Site updated") : t("Site added"))
       onOpenChange(false)
     },
     onError: (error) =>
-      toast.error(error.message || "Could not save this site"),
+      toast.error(error.message || t("Could not save this site")),
   })
 
   useEffect(() => {
@@ -120,10 +121,12 @@ function SiteDialog({
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {site ? "Edit site" : "Add a heritage site"}
+            {site ? t("Edit site") : t("Add a heritage site")}
           </DialogTitle>
           <DialogDescription>
-            Enter the details used to identify this heritage location.
+            {t(
+              "Enter the details used to identify this heritage location.",
+            )}{" "}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="grid gap-4">
@@ -131,7 +134,7 @@ function SiteDialog({
             htmlFor="site-name"
             className="grid gap-1.5 text-sm font-medium"
           >
-            Site name{" "}
+            {t("Site name")}{" "}
             <Input
               id="site-name"
               required
@@ -144,7 +147,7 @@ function SiteDialog({
             htmlFor="site-address"
             className="grid gap-1.5 text-sm font-medium"
           >
-            Address{" "}
+            {t("Address")}{" "}
             <Input
               id="site-address"
               maxLength={500}
@@ -156,7 +159,7 @@ function SiteDialog({
             htmlFor="site-description"
             className="grid gap-1.5 text-sm font-medium"
           >
-            Description{" "}
+            {t("Description")}{" "}
             <textarea
               id="site-description"
               maxLength={2000}
@@ -171,7 +174,7 @@ function SiteDialog({
               htmlFor="site-latitude"
               className="grid gap-1.5 text-sm font-medium"
             >
-              Latitude{" "}
+              {t("Latitude")}{" "}
               <Input
                 id="site-latitude"
                 type="number"
@@ -193,7 +196,7 @@ function SiteDialog({
               htmlFor="site-longitude"
               className="grid gap-1.5 text-sm font-medium"
             >
-              Longitude{" "}
+              {t("Longitude")}{" "}
               <Input
                 id="site-longitude"
                 type="number"
@@ -225,7 +228,7 @@ function SiteDialog({
                   setField("is_active", event.target.checked)
                 }
               />{" "}
-              Active site
+              {t("Active site")}{" "}
             </label>
           )}
           {errors.length > 0 && (
@@ -246,14 +249,14 @@ function SiteDialog({
               variant="outline"
               onClick={() => handleOpenChange(false)}
             >
-              Cancel
+              {t("Cancel")}{" "}
             </Button>
             <Button type="submit" disabled={mutation.isPending}>
               {mutation.isPending
-                ? "Saving…"
+                ? t("Saving…")
                 : site
-                  ? "Save changes"
-                  : "Add site"}
+                  ? t("Save changes")
+                  : t("Add site")}
             </Button>
           </DialogFooter>
         </form>
@@ -279,10 +282,10 @@ function SiteManagement() {
     mutationFn: sitesService.deactivate,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: siteKey })
-      toast.success("Site deactivated")
+      toast.success(t("Site deactivated"))
     },
     onError: (error) =>
-      toast.error(error.message || "Could not deactivate this site"),
+      toast.error(error.message || t("Could not deactivate this site")),
   })
   const sites = sitesQuery.data?.data ?? []
   const filteredSites = useMemo(() => {
@@ -301,7 +304,10 @@ function SiteManagement() {
   const removeSite = (site: Site) => {
     if (
       window.confirm(
-        `Deactivate “${site.name}”? It will no longer appear in the public site list.`,
+        t(
+          "Deactivate “{0}”? It will no longer appear in the public site list.",
+          site.name,
+        ),
       )
     )
       deactivateMutation.mutate(site.id)
@@ -313,25 +319,25 @@ function SiteManagement() {
         <CardHeader className="flex flex-col gap-3 border-b border-border/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between md:px-5">
           <CardTitle className="flex items-center gap-2 text-sm">
             <MapPin className="size-4 text-primary" />
-            Heritage sites{" "}
+            {t("Heritage sites")}{" "}
             <Badge variant="secondary">
               {sitesQuery.isSuccess ? sites.length : "—"}
             </Badge>
-            <Badge variant="outline">Live data</Badge>
+            <Badge variant="outline">{t("Live data")}</Badge>
           </CardTitle>
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative min-w-[190px] flex-1 sm:max-w-xs">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 className="pl-9"
-                placeholder="Search name or address…"
-                aria-label="Search sites"
+                placeholder={t("Search name or address…")}
+                aria-label={t("Search sites")}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
             </div>
             <Button onClick={addSite}>
-              <Plus /> Add site
+              <Plus /> {t("Add site")}{" "}
             </Button>
           </div>
         </CardHeader>
@@ -345,25 +351,28 @@ function SiteManagement() {
           ) : sitesQuery.isError ? (
             <ErrorState
               description={
-                sitesQuery.error.message || "The Site data could not be loaded."
+                sitesQuery.error.message ||
+                t("The Site data could not be loaded.")
               }
               onRetry={() => void sitesQuery.refetch()}
             />
           ) : sites.length === 0 ? (
             <EmptyState
-              title="No heritage sites yet"
-              description="Add your first site to start organizing artifacts and beacons."
+              title={t("No heritage sites yet")}
+              description={t(
+                "Add your first site to start organizing artifacts and beacons.",
+              )}
               icon={MapPin}
               action={
                 <Button onClick={addSite}>
-                  <Plus /> Add site
+                  <Plus /> {t("Add site")}{" "}
                 </Button>
               }
             />
           ) : filteredSites.length === 0 ? (
             <EmptyState
-              title="No matching sites"
-              description="Try a different site name or address."
+              title={t("No matching sites")}
+              description={t("Try a different site name or address.")}
               icon={Search}
             />
           ) : (
@@ -371,11 +380,11 @@ function SiteManagement() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Site</TableHead>
-                    <TableHead>Address</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Coordinates</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>{t("Site")}</TableHead>
+                    <TableHead>{t("Address")}</TableHead>
+                    <TableHead>{t("Status")}</TableHead>
+                    <TableHead>{t("Coordinates")}</TableHead>
+                    <TableHead className="text-right">{t("Actions")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -390,7 +399,7 @@ function SiteManagement() {
                           {site.name}
                         </Link>
                         <p className="mt-0.5 max-w-[300px] truncate text-xs text-muted-foreground">
-                          {site.description || "No description"}
+                          {site.description || t("No description")}
                         </p>
                       </TableCell>
                       <TableCell className="min-w-[180px] text-muted-foreground">
@@ -400,7 +409,7 @@ function SiteManagement() {
                         <Badge
                           variant={site.is_active ? "default" : "secondary"}
                         >
-                          {site.is_active ? "Active" : "Inactive"}
+                          {site.is_active ? t("Active") : t("Inactive")}
                         </Badge>
                       </TableCell>
                       <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
@@ -413,7 +422,7 @@ function SiteManagement() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            aria-label={`Translate ${site.name}`}
+                            aria-label={t("Translate {0}", site.name)}
                             onClick={() => setTranslationSite(site)}
                           >
                             <Languages />
@@ -421,7 +430,7 @@ function SiteManagement() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            aria-label={`Edit ${site.name}`}
+                            aria-label={t("Edit {0}", site.name)}
                             onClick={() => editSite(site)}
                           >
                             <Pencil />
@@ -429,7 +438,7 @@ function SiteManagement() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            aria-label={`Deactivate ${site.name}`}
+                            aria-label={t("Deactivate {0}", site.name)}
                             onClick={() => removeSite(site)}
                           >
                             <Trash2 className="text-destructive" />
@@ -445,8 +454,9 @@ function SiteManagement() {
         </CardContent>
       </Card>
       <p className="text-xs text-muted-foreground">
-        Site changes are saved to the backend. Deactivation preserves the record
-        and hides it from the public site list.
+        {t(
+          "Site changes are saved to the backend. Deactivation preserves the record and hides it from the public site list.",
+        )}{" "}
       </p>
       <SiteDialog
         key={editing?.id ?? "new"}

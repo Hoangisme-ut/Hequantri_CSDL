@@ -1,3 +1,4 @@
+import { t } from "@/i18n/locale"
 import type { Site, SiteInput } from "./sites"
 
 export function isValidCoverImageUrl(value: string): boolean {
@@ -11,15 +12,15 @@ export function isValidCoverImageUrl(value: string): boolean {
 
 export function validateSiteInput(site: SiteInput): string[] {
   const errors: string[] = []
-  if (!site.name.trim()) errors.push("Site name is required.")
+  if (!site.name.trim()) errors.push(t("Site name is required."))
   if (site.name.trim().length > 255) {
-    errors.push("Site name must be 255 characters or fewer.")
+    errors.push(t("Site name must be 255 characters or fewer."))
   }
   if ((site.address?.length ?? 0) > 500) {
-    errors.push("Address must be 500 characters or fewer.")
+    errors.push(t("Address must be 500 characters or fewer."))
   }
   if ((site.description?.length ?? 0) > 2000) {
-    errors.push("Description must be 2,000 characters or fewer.")
+    errors.push(t("Description must be 2,000 characters or fewer."))
   }
   if (
     site.latitude !== null &&
@@ -27,7 +28,7 @@ export function validateSiteInput(site: SiteInput): string[] {
       site.latitude < -90 ||
       site.latitude > 90)
   ) {
-    errors.push("Latitude must be a number between -90 and 90.")
+    errors.push(t("Latitude must be a number between -90 and 90."))
   }
   if (
     site.longitude !== null &&
@@ -35,12 +36,14 @@ export function validateSiteInput(site: SiteInput): string[] {
       site.longitude < -180 ||
       site.longitude > 180)
   ) {
-    errors.push("Longitude must be a number between -180 and 180.")
+    errors.push(t("Longitude must be a number between -180 and 180."))
   }
   const imageUrl = site.cover_image_url?.trim() ?? ""
   if (imageUrl && (imageUrl.length > 500 || !isValidCoverImageUrl(imageUrl))) {
     errors.push(
-      "Cover image must be a valid HTTP or HTTPS URL of 500 characters or fewer.",
+      t(
+        "Cover image must be a valid HTTP or HTTPS URL of 500 characters or fewer.",
+      ),
     )
   }
   return errors

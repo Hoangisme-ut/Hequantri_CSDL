@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import {
   createRootRoute,
@@ -6,9 +7,11 @@ import {
   useRouterState,
 } from "@tanstack/react-router"
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools"
-
+import { useEffect } from "react"
 import ErrorComponent from "@/components/Common/ErrorComponent"
 import NotFound from "@/components/Common/NotFound"
+import { syncConsoleLocale } from "@/i18n/locale"
+import { languageKeys, translationsService } from "@/services/translations"
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -17,6 +20,15 @@ export const Route = createRootRoute({
 })
 
 function RootComponent() {
+  const { data: languages } = useQuery({
+    queryKey: languageKeys.active(),
+    queryFn: translationsService.languages,
+    retry: false,
+  })
+  const defaultCode = languages?.find((language) => language.is_default)?.code
+  useEffect(() => {
+    if (defaultCode) syncConsoleLocale(defaultCode)
+  }, [defaultCode])
   const isResetPasswordRoute = useRouterState({
     select: (state) => state.location.pathname === "/reset-password",
   })

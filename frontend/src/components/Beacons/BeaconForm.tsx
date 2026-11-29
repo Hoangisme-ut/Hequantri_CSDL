@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
-
 import type { BeaconCreate, BeaconPublic } from "@/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { t } from "@/i18n/locale"
 import { artifactKeys, artifactsService } from "@/services/artifacts"
 import { sitesService } from "@/services/sites"
 
@@ -122,12 +122,12 @@ export default function BeaconForm({
     const rssiThreshold = parseOptionalNumber(draft.rssi_threshold)
 
     if (!uuid) {
-      setFormError("Proximity UUID is required.")
+      setFormError(t("Proximity UUID is required."))
       return
     }
 
     if (!draft.site_id) {
-      setFormError("Please select a site.")
+      setFormError(t("Please select a site."))
       return
     }
 
@@ -137,7 +137,7 @@ export default function BeaconForm({
       major < 0 ||
       major > 65535
     ) {
-      setFormError("Major must be an integer between 0 and 65535.")
+      setFormError(t("Major must be an integer between 0 and 65535."))
       return
     }
 
@@ -147,17 +147,17 @@ export default function BeaconForm({
       minor < 0 ||
       minor > 65535
     ) {
-      setFormError("Minor must be an integer between 0 and 65535.")
+      setFormError(t("Minor must be an integer between 0 and 65535."))
       return
     }
 
     if (txPower !== null && !Number.isFinite(txPower)) {
-      setFormError("TX Power must be a valid number.")
+      setFormError(t("TX Power must be a valid number."))
       return
     }
 
     if (rssiThreshold !== null && !Number.isFinite(rssiThreshold)) {
-      setFormError("RSSI Threshold must be a valid number.")
+      setFormError(t("RSSI Threshold must be a valid number."))
       return
     }
 
@@ -166,7 +166,7 @@ export default function BeaconForm({
     )
 
     if (draft.artifact_id && !selectedArtifact) {
-      setFormError("The selected artifact is unavailable for this site.")
+      setFormError(t("The selected artifact is unavailable for this site."))
       return
     }
 
@@ -183,7 +183,7 @@ export default function BeaconForm({
       })
     } catch (error) {
       setFormError(
-        error instanceof Error ? error.message : "Could not save beacon.",
+        error instanceof Error ? error.message : t("Could not save beacon."),
       )
     }
   }
@@ -194,9 +194,13 @@ export default function BeaconForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
-          Proximity UUID
+        <label
+          htmlFor="beacon-proximity-uuid"
+          className="grid gap-1.5 text-sm font-medium sm:col-span-2"
+        >
+          {t("Proximity UUID")}{" "}
           <Input
+            id="beacon-proximity-uuid"
             value={draft.proximity_uuid}
             onChange={(event) =>
               updateField("proximity_uuid", event.target.value)
@@ -207,13 +211,17 @@ export default function BeaconForm({
             disabled={isSubmitting}
           />
           <span className="text-xs font-normal text-muted-foreground">
-            Enter the UUID configured on the physical beacon.
+            {t("Enter the UUID configured on the physical beacon.")}{" "}
           </span>
         </label>
 
-        <label className="grid gap-1.5 text-sm font-medium">
+        <label
+          htmlFor="beacon-major"
+          className="grid gap-1.5 text-sm font-medium"
+        >
           Major
           <Input
+            id="beacon-major"
             type="number"
             min={0}
             max={65535}
@@ -226,9 +234,13 @@ export default function BeaconForm({
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-medium">
+        <label
+          htmlFor="beacon-minor"
+          className="grid gap-1.5 text-sm font-medium"
+        >
           Minor
           <Input
+            id="beacon-minor"
             type="number"
             min={0}
             max={65535}
@@ -242,7 +254,7 @@ export default function BeaconForm({
         </label>
 
         <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
-          Site
+          {t("Site")}{" "}
           <select
             className="h-9 rounded-md border border-input bg-background px-3 text-sm"
             value={draft.site_id}
@@ -250,7 +262,7 @@ export default function BeaconForm({
             disabled={isSubmitting || sitesQuery.isLoading}
             required
           >
-            <option value="">Select a site</option>
+            <option value="">{t("Select a site")}</option>
             {sites
               .filter((site) => site.is_active || site.id === draft.site_id)
               .map((site) => (
@@ -268,7 +280,7 @@ export default function BeaconForm({
         </label>
 
         <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
-          Assigned Artifact
+          {t("Assigned Artifact")}{" "}
           <select
             className="h-9 rounded-md border border-input bg-background px-3 text-sm"
             value={draft.artifact_id}
@@ -280,7 +292,7 @@ export default function BeaconForm({
               artifactsQuery.isError
             }
           >
-            <option value="">Unassigned</option>
+            <option value="">{t("Unassigned")}</option>
             {artifacts.map((artifact) => (
               <option key={artifact.id} value={artifact.id}>
                 {artifact.code}
@@ -290,7 +302,7 @@ export default function BeaconForm({
           </select>
           {artifactsQuery.isLoading && (
             <span className="text-xs text-muted-foreground">
-              Loading artifacts...
+              {t("Loading artifacts...")}{" "}
             </span>
           )}
           {artifactsQuery.isError && (
@@ -299,32 +311,42 @@ export default function BeaconForm({
             </span>
           )}
           <span className="text-xs font-normal text-muted-foreground">
-            Only artifacts belonging to the selected site are available.
+            {t(
+              "Only artifacts belonging to the selected site are available.",
+            )}{" "}
           </span>
         </label>
 
-        <label className="grid gap-1.5 text-sm font-medium">
-          TX Power
+        <label
+          htmlFor="beacon-tx-power"
+          className="grid gap-1.5 text-sm font-medium"
+        >
+          {t("TX Power")}{" "}
           <Input
+            id="beacon-tx-power"
             type="number"
             step="any"
             value={draft.tx_power}
             onChange={(event) => updateField("tx_power", event.target.value)}
-            placeholder="Optional"
+            placeholder={t("Optional")}
             disabled={isSubmitting}
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-medium">
-          RSSI Threshold
+        <label
+          htmlFor="beacon-rssi-threshold"
+          className="grid gap-1.5 text-sm font-medium"
+        >
+          {t("RSSI Threshold")}{" "}
           <Input
+            id="beacon-rssi-threshold"
             type="number"
             step="any"
             value={draft.rssi_threshold}
             onChange={(event) =>
               updateField("rssi_threshold", event.target.value)
             }
-            placeholder="Optional"
+            placeholder={t("Optional")}
             disabled={isSubmitting}
           />
         </label>
@@ -336,7 +358,7 @@ export default function BeaconForm({
             onChange={(event) => updateField("is_active", event.target.checked)}
             disabled={isSubmitting}
           />
-          Active
+          {t("Active")}{" "}
         </label>
       </div>
 
@@ -353,7 +375,7 @@ export default function BeaconForm({
           onClick={onCancel}
           disabled={isSubmitting}
         >
-          Cancel
+          {t("Cancel")}{" "}
         </Button>
 
         <Button
@@ -366,10 +388,10 @@ export default function BeaconForm({
           }
         >
           {isSubmitting
-            ? "Saving..."
+            ? t("Saving...")
             : initialData
-              ? "Save changes"
-              : "Add Beacon"}
+              ? t("Save changes")
+              : t("Add Beacon")}
         </Button>
       </div>
     </form>

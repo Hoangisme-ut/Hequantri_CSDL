@@ -7,6 +7,7 @@ import {
   type ArtifactUpdate,
   type artifactsReadArtifactsData,
 } from "@/client"
+import { t } from "@/i18n/locale"
 import { unwrapApi } from "./api-errors"
 
 export type ArtifactFilters = NonNullable<artifactsReadArtifactsData["query"]>
@@ -25,7 +26,7 @@ export const artifactsService = {
   async list(filters: ArtifactFilters = {}) {
     return unwrapApi(
       ArtifactsService.readArtifacts({ query: filters }),
-      "Artifact",
+      t("Artifact"),
     )
   },
 
@@ -35,14 +36,14 @@ export const artifactsService = {
         path: { artifact_id: id },
         query: lang ? { lang } : {},
       }),
-      "Artifact",
+      t("Artifact"),
     )
   },
 
   async create(input: ArtifactCreate): Promise<ArtifactPublic> {
     return unwrapApi(
       ArtifactsService.createArtifact({ body: input }),
-      "Artifact",
+      t("Artifact"),
     )
   },
 
@@ -52,14 +53,14 @@ export const artifactsService = {
         path: { artifact_id: id },
         body: input,
       }),
-      "Artifact",
+      t("Artifact"),
     )
   },
 
   async deactivate(id: string): Promise<void> {
     await unwrapApi(
       ArtifactsService.deleteArtifact({ path: { artifact_id: id } }),
-      "Artifact",
+      t("Artifact"),
     )
   },
 }

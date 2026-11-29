@@ -1,6 +1,5 @@
 import { Link as RouterLink, useRouterState } from "@tanstack/react-router"
 import type { LucideIcon } from "lucide-react"
-
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -9,6 +8,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { t } from "@/i18n/locale"
 
 export type Item = {
   icon: LucideIcon
@@ -34,7 +34,7 @@ export function Main({ items }: MainProps) {
   }
 
   const sections = [
-    ...new Set(items.map((item) => item.section ?? "Navigation")),
+    ...new Set(items.map((item) => item.section ?? t("Navigation"))),
   ]
 
   return sections.map((section) => (
@@ -45,7 +45,7 @@ export function Main({ items }: MainProps) {
       <SidebarGroupContent>
         <SidebarMenu>
           {items
-            .filter((item) => (item.section ?? "Navigation") === section)
+            .filter((item) => (item.section ?? t("Navigation")) === section)
             .map((item) => {
               const isActive =
                 currentPath === item.path ||

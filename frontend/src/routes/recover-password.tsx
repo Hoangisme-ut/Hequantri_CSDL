@@ -10,7 +10,6 @@ import { CheckCircle2, LogIn, Mail } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-
 import { LoginService } from "@/client"
 import { AuthLayout } from "@/components/Common/AuthLayout"
 import { Button } from "@/components/ui/button"
@@ -25,9 +24,10 @@ import {
 import { Input } from "@/components/ui/input"
 import { LoadingButton } from "@/components/ui/loading-button"
 import { isLoggedIn } from "@/hooks/useAuth"
+import { t } from "@/i18n/locale"
 
 const formSchema = z.object({
-  email: z.email({ message: "Invalid email address" }),
+  email: z.email({ message: t("Invalid email address") }),
 })
 
 type FormData = z.infer<typeof formSchema>
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/recover-password")({
   head: () => ({
     meta: [
       {
-        title: "Recover Password - Smart Heritage Admin",
+        title: t("Recover Password - Smart Heritage Admin"),
       },
     ],
   }),
@@ -94,9 +94,11 @@ function RecoverPassword() {
             <span className="mb-1 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
               <Mail aria-hidden="true" className="size-6" />
             </span>
-            <h1 className="text-2xl font-bold">Password Recovery</h1>
+            <h1 className="text-2xl font-bold">{t("Password Recovery")}</h1>
             <p className="text-sm text-muted-foreground">
-              Enter your administrator email to receive a reset link.
+              {t(
+                "Enter your administrator email to receive a reset link.",
+              )}{" "}
             </p>
           </div>
 
@@ -134,8 +136,9 @@ function RecoverPassword() {
                   className="mt-0.5 size-4 shrink-0 text-emerald-600"
                 />
                 <p>
-                  If that email is registered, you will receive a password
-                  recovery link shortly. Please check your inbox.
+                  {t(
+                    "If that email is registered, you will receive a password recovery link shortly. Please check your inbox.",
+                  )}{" "}
                 </p>
               </div>
             )}
@@ -148,7 +151,7 @@ function RecoverPassword() {
                 onClick={() => navigate({ to: "/login" })}
               >
                 <LogIn aria-hidden="true" className="size-4" />
-                Back to Sign In
+                {t("Back to Sign In")}{" "}
               </Button>
             ) : (
               <LoadingButton
@@ -156,16 +159,16 @@ function RecoverPassword() {
                 className="w-full"
                 loading={mutation.isPending}
               >
-                Continue
+                {t("Continue")}{" "}
               </LoadingButton>
             )}
           </div>
 
           {!submitted && (
             <div className="text-center text-sm">
-              Remember your password?{" "}
+              {t("Remember your password?")}{" "}
               <RouterLink to="/login" className="underline underline-offset-4">
-                Log in
+                {t("Log in")}{" "}
               </RouterLink>
             </div>
           )}

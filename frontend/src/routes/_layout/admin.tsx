@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Shield, Users } from "lucide-react"
 import { useMemo, useState } from "react"
-
 import {
   type RolePublic,
   RolesService,
@@ -21,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import useAuth from "@/hooks/useAuth"
+import { t } from "@/i18n/locale"
 
 export const Route = createFileRoute("/_layout/admin")({
   component: Admin,
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_layout/admin")({
     }
   },
   head: () => ({
-    meta: [{ title: "Team & Roles - Smart Heritage" }],
+    meta: [{ title: t("Team & Roles - Smart Heritage") }],
   }),
 })
 
@@ -100,12 +100,12 @@ function Admin() {
           <Shield className="mt-0.5 size-4 shrink-0 text-primary" />
           <div>
             <p className="text-sm font-semibold">
-              Access fields supported by this API
+              {t("Access fields supported by this API")}{" "}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Superusers can manage user accounts and assign the supported
-              system roles. Admins can manage heritage content but cannot manage
-              other user accounts.
+              {t(
+                "Superusers can manage user accounts and assign the supported system roles. Admins can manage heritage content but cannot manage other user accounts.",
+              )}{" "}
             </p>
           </div>
         </CardContent>
@@ -114,10 +114,10 @@ function Admin() {
         <CardHeader className="flex flex-col gap-3 border-b border-border/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between md:px-5">
           <CardTitle className="flex items-center gap-2 text-sm">
             <Users className="size-4 text-primary" />
-            Staff directory{" "}
+            {t("Staff directory")}{" "}
             {usersQuery.isSuccess && (
               <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] text-primary">
-                {users.length} accounts
+                {users.length} {t("accounts")}{" "}
               </span>
             )}
           </CardTitle>
@@ -129,11 +129,11 @@ function Admin() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               className="h-9 max-w-xs"
-              placeholder="Search staff..."
-              aria-label="Search staff"
+              placeholder={t("Search staff...")}
+              aria-label={t("Search staff")}
             />
             <span className="text-xs text-muted-foreground">
-              Roles available: Visitor, Admin and Superuser
+              {t("Roles available: Visitor, Admin and Superuser")}{" "}
             </span>
           </div>
           <div className="overflow-x-auto">
@@ -145,13 +145,13 @@ function Admin() {
               </div>
             ) : usersQuery.isError ? (
               <ErrorState
-                description="The existing Users API could not be reached."
+                description={t("The existing Users API could not be reached.")}
                 onRetry={() => void usersQuery.refetch()}
               />
             ) : users.length === 0 ? (
               <EmptyState
-                title="No user accounts"
-                description="Create a user with the existing Users API."
+                title={t("No user accounts")}
+                description={t("Create a user with the existing Users API.")}
                 icon={Users}
               />
             ) : (
@@ -161,8 +161,10 @@ function Admin() {
         </CardContent>
       </Card>
       <ApiPendingCard
-        title="Role permission matrix"
-        description="Editor/viewer roles, site scope, invitation lifecycle and permission policies are not represented by the current API."
+        title={t("Role permission matrix")}
+        description={t(
+          "Editor/viewer roles, site scope, invitation lifecycle and permission policies are not represented by the current API.",
+        )}
       />
     </div>
   )

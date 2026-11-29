@@ -1,4 +1,9 @@
-import { LoginService, PrivateService, UsersService } from "../../src/client"
+import {
+  LanguagesService,
+  LoginService,
+  PrivateService,
+  UsersService,
+} from "../../src/client"
 import { createClient } from "../../src/client/client"
 import { firstSuperuser, firstSuperuserPassword } from "../config"
 
@@ -161,4 +166,19 @@ export const createAdminUser = async ({
   }
 
   return admin
+}
+
+export const ensureDefaultLanguage = async (code: "en" | "vi") => {
+  const { adminClient } = await createSuperuserClient()
+  const response = await LanguagesService.readLanguages({
+    client: adminClient,
+  })
+  const target = response.data.data.find((language) => language.code === code)
+  if (target && !target.is_default) {
+    await LanguagesService.updateLanguage({
+      client: adminClient,
+      path: { language_id: target.id },
+      body: { is_default: true },
+    })
+  }
 }

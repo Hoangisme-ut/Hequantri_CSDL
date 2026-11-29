@@ -1,6 +1,5 @@
 import { Link as RouterLink } from "@tanstack/react-router"
 import { ChevronsUpDown, LogOut, UserRound } from "lucide-react"
-
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -17,6 +16,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import useAuth from "@/hooks/useAuth"
+import { t } from "@/i18n/locale"
 import { getInitials } from "@/utils"
 
 interface UserInfoProps {
@@ -29,7 +29,7 @@ function UserInfo({ fullName, email }: UserInfoProps) {
     <div className="flex items-center gap-2.5 w-full min-w-0">
       <Avatar className="size-8">
         <AvatarFallback className="bg-primary text-primary-foreground">
-          {getInitials(fullName || "User")}
+          {getInitials(fullName || t("User"))}
         </AvatarFallback>
       </Avatar>
       <div className="flex flex-col items-start min-w-0">
@@ -91,18 +91,18 @@ export function User({
             >
               <DropdownMenuItem>
                 <UserRound />
-                Account
+                {t("Account")}{" "}
               </DropdownMenuItem>
             </RouterLink>
             {preview ? (
               <DropdownMenuItem disabled>
                 <LogOut />
-                Preview only
+                {t("Preview only")}{" "}
               </DropdownMenuItem>
             ) : (
               <DropdownMenuItem onClick={handleLogout}>
                 <LogOut />
-                Log Out
+                {t("Log Out")}{" "}
               </DropdownMenuItem>
             )}
           </DropdownMenuContent>
